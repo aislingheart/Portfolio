@@ -50,9 +50,7 @@ export default function SupportAdmin() {
           </div>
           <div className="bg-[#0a0a0c]/50 p-12 flex items-center justify-center border-t md:border-t-0 md:border-l border-white/5">
             <div className="text-center space-y-4">
-              <m.div animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
-                <HardDrive size={80} className="mx-auto text-zinc-600" />
-              </m.div>
+              <HardDrive size={80} className="mx-auto text-zinc-600" />
               <div className="font-mono text-xs text-zinc-500 space-y-0.5">
                 <div className="text-accent">[disk_swap_successful]</div>
                 <div>boot_loader: grub_linux</div>

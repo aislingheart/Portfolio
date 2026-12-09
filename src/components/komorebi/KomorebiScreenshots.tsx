@@ -101,10 +101,10 @@ export default function KomorebiScreenshots() {
                 loading="lazy"
                 className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 size={13} />
               </span>
-              <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-black/70 backdrop-blur-md text-white border border-white/15">
+              <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-black/80 text-white border border-white/15">
                 {shot.tag}
               </span>
             </button>

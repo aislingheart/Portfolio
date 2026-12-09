@@ -210,7 +210,7 @@ export default function Komorebi() {
           <header className="sticky top-0 z-50 px-4 sm:px-6 pt-4">
             <nav
               aria-label="Komorebi landing page navigation"
-              className="max-w-6xl mx-auto rounded-full px-3 sm:px-4 py-2 kom-surface border kom-border shadow-lg flex items-center justify-between gap-2"
+              className="max-w-6xl mx-auto rounded-full px-3 sm:px-4 py-2 kom-nav-blur border kom-border shadow-lg flex items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <button
@@ -312,13 +312,13 @@ export default function Komorebi() {
               <BotanicalLeaves position="top-left" />
               <BotanicalLeaves position="bottom-right" />
 
-              {/* Subtle golden sunbeam streak across hero */}
+              {/* Subtle golden sunbeam glow across hero (pure radial gradient, zero blur pass) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-30"
+                className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full opacity-35"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(251,214,114,0.45) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgba(251,214,114,0.42) 0%, transparent 70%)",
                 }}
               />
 
@@ -481,7 +481,7 @@ export default function Komorebi() {
             </section>
 
             {/* ── INTERACTIVE DEMOS LAB ────────────────────────────────── */}
-            <section id="demos" className="scroll-mt-24 space-y-8">
+            <section id="demos" className="scroll-mt-24 space-y-8 kom-defer-section">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono kom-chip-amber">
                   <Sparkles size={13} />
@@ -504,7 +504,7 @@ export default function Komorebi() {
             </section>
 
             {/* ── DEEP-DIVE FEATURES GRID ──────────────────────────────── */}
-            <section id="features" className="scroll-mt-24 space-y-8">
+            <section id="features" className="scroll-mt-24 space-y-8 kom-defer-section">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono kom-chip-primary">
@@ -582,7 +582,7 @@ export default function Komorebi() {
             </section>
 
             {/* ── HOW IT WORKS — ARCHITECTURE & PERMISSIONS ────────────── */}
-            <section id="architecture" className="scroll-mt-24 space-y-8">
+            <section id="architecture" className="scroll-mt-24 space-y-8 kom-defer-section">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono kom-chip-primary">
                   <Zap size={13} />
@@ -601,7 +601,7 @@ export default function Komorebi() {
             </section>
 
             {/* ── REAL SCREENSHOTS GALLERY ─────────────────────────────── */}
-            <section id="screenshots" className="scroll-mt-24 space-y-8">
+            <section id="screenshots" className="scroll-mt-24 space-y-8 kom-defer-section">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono kom-chip-amber">
@@ -622,7 +622,7 @@ export default function Komorebi() {
             </section>
 
             {/* ── DOWNLOAD LATEST RELEASE ON GITHUB ────────────────────── */}
-            <section id="download" className="scroll-mt-24 space-y-8">
+            <section id="download" className="scroll-mt-24 space-y-8 kom-defer-section">
               <div className="relative rounded-[32px] p-6 sm:p-10 kom-glass-sunlit overflow-hidden space-y-8">
                 <BotanicalLeaves position="bottom-right" />
 

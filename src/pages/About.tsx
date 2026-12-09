@@ -5,6 +5,7 @@ import {
   Briefcase, GraduationCap, Heart, Wrench, Sparkles, Quote,
   ChevronLeft, ChevronRight, ArrowUpRight, FileText, CheckCircle2,
 } from "lucide-react";
+import { usePrefersReducedMotion } from "../lib/usePrefersReducedMotion";
 import pfp from "../assets/pfp.webp";
 import { fadeInUp } from "../lib/theme";
 import {
@@ -19,6 +20,7 @@ const tierBadge: Record<CapabilityTier, string> = {
 };
 
 export default function About() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [socialIndex, setSocialIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
@@ -34,10 +36,12 @@ export default function About() {
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(nextSocial, 3500);
-    return () => clearInterval(timer);
-  }, [isPaused, nextSocial]);
+    if (isPaused || prefersReducedMotion) return;
+    let timer = window.setInterval(() => {
+      if (!document.hidden) nextSocial();
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, prefersReducedMotion, nextSocial]);
 
   const currentSocial = socialLinks[socialIndex];
   const SocialIcon = currentSocial.icon;
@@ -51,7 +55,7 @@ export default function About() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="glass-card glass-card-maroon p-8 md:p-10 relative overflow-hidden"
       >
-        <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full blur-3xl pointer-events-none opacity-60 bg-[radial-gradient(circle,rgba(192,57,43,0.12)_0%,transparent_70%)]" />
+        <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full pointer-events-none opacity-65 bg-[radial-gradient(circle,rgba(192,57,43,0.15)_0%,transparent_70%)]" />
 
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 relative z-10">
           <div className="relative group shrink-0">
@@ -62,13 +66,11 @@ export default function About() {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
-            <m.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2.5, repeat: Infinity }}
+            <div
               className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#0a0a0c] border border-white/10 flex items-center justify-center text-xs shadow-lg"
             >
               ✨
-            </m.div>
+            </div>
           </div>
 
           <div className="space-y-4 text-center md:text-left flex-1">

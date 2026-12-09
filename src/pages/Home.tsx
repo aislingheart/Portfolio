@@ -18,27 +18,41 @@ function TypewriterQualification() {
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const currentWord = qualifications[index];
-    const typingSpeed = isDeleting ? 35 : 70;
+    let timeout: number;
+    const schedule = () => {
+      if (document.hidden) return;
+      const currentWord = qualifications[index];
+      const typingSpeed = isDeleting ? 35 : 70;
 
-    if (!isDeleting && subIndex === currentWord.length) {
-      const pause = setTimeout(() => setIsDeleting(true), 2200);
-      return () => clearTimeout(pause);
-    }
+      if (!isDeleting && subIndex === currentWord.length) {
+        timeout = window.setTimeout(() => setIsDeleting(true), 2200);
+        return;
+      }
 
-    if (isDeleting && subIndex === 0) {
-      const nextWord = setTimeout(() => {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % qualifications.length);
-      }, 400);
-      return () => clearTimeout(nextWord);
-    }
+      if (isDeleting && subIndex === 0) {
+        timeout = window.setTimeout(() => {
+          setIsDeleting(false);
+          setIndex((prev) => (prev + 1) % qualifications.length);
+        }, 400);
+        return;
+      }
 
-    const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
-    }, typingSpeed);
+      timeout = window.setTimeout(() => {
+        setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
+      }, typingSpeed);
+    };
 
-    return () => clearTimeout(timeout);
+    const onVisibility = () => {
+      window.clearTimeout(timeout);
+      if (!document.hidden) schedule();
+    };
+
+    schedule();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [subIndex, isDeleting, index, prefersReducedMotion]);
 
   if (prefersReducedMotion) {
@@ -48,10 +62,9 @@ function TypewriterQualification() {
   return (
     <span className="inline-flex items-center">
       <span className="text-zinc-200">{qualifications[index].substring(0, subIndex)}</span>
-      <m.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.7, repeat: Infinity, ease: "easeInOut" }}
-        className="w-0.5 h-6 md:h-8 ml-1 inline-block rounded-full bg-accent"
+      <span
+        aria-hidden="true"
+        className="w-0.5 h-6 md:h-8 ml-1 inline-block rounded-full bg-accent animate-pulse"
       />
     </span>
   );
@@ -95,10 +108,10 @@ export default function Home() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="md:col-span-8 glass-card glass-card-maroon p-8 md:p-11 flex flex-col justify-between relative overflow-hidden group"
         >
-          {/* Ambient radial gradient */}
+          {/* Ambient radial gradient (zero GPU blur filter pass) */}
           <div
-            className="absolute -right-24 -top-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-opacity duration-500 opacity-60 group-hover:opacity-100"
-            style={{ background: "radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%)" }}
+            className="absolute -right-24 -top-24 w-72 h-72 rounded-full pointer-events-none transition-opacity duration-500 opacity-60 group-hover:opacity-100"
+            style={{ background: "radial-gradient(circle, rgba(192,57,43,0.16) 0%, transparent 70%)" }}
           />
 
           <div className="space-y-6 relative z-10">
