@@ -93,24 +93,27 @@ export default function KomorebiScreenshots() {
               type="button"
               onClick={() => setSelectedIdx(idx)}
               aria-label={`Inspect screenshot: ${shot.title}`}
-              className="relative rounded-[18px] overflow-hidden border kom-border bg-black/40 aspect-[9/19.5] w-full block cursor-pointer focus-visible:outline-2"
+              className="relative rounded-[18px] overflow-hidden w-full block cursor-pointer focus-visible:outline-2 pt-1"
             >
               <img
                 src={shot.src}
                 alt={shot.alt}
                 loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                decoding="async"
+                className="w-full h-auto aspect-[720/1389] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 size={13} />
-              </span>
-              <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-black/80 text-white border border-white/15">
-                {shot.tag}
               </span>
             </button>
 
             <figcaption className="px-1 space-y-1 flex-1 flex flex-col">
-              <div className="text-sm font-bold kom-text leading-snug">{shot.title}</div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold kom-text leading-snug">{shot.title}</span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono kom-chip-primary shrink-0">
+                  {shot.tag}
+                </span>
+              </div>
               <p className="text-xs kom-text-muted leading-relaxed">{shot.caption}</p>
             </figcaption>
           </m.figure>
@@ -150,7 +153,8 @@ export default function KomorebiScreenshots() {
                 <img
                   src={activeShot.src}
                   alt={activeShot.alt}
-                  className="max-h-[48dvh] md:max-h-[75vh] w-auto rounded-[20px] sm:rounded-[22px] border kom-border shadow-2xl"
+                  decoding="async"
+                  className="max-h-[50dvh] md:max-h-[76vh] w-auto object-contain"
                 />
               </div>
 

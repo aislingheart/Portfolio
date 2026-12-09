@@ -23,16 +23,17 @@ export function KomorebiVisual() {
       className="rounded-2xl bg-[#0a0a0c]/80 border border-white/[0.08] p-4 sm:p-5 space-y-4 overflow-hidden"
       aria-label="Komorebi screenshots and architecture overview"
     >
-      {/* Real screenshots strip */}
+      {/* Real framed Pixel screenshots strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
         {komorebiScreens.map((shot) => (
           <figure key={shot.label} className="space-y-1.5 group/shot">
-            <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-black/50 aspect-[9/19.5] shadow-md">
+            <div className="overflow-hidden aspect-[720/1389]">
               <img
                 src={shot.src}
                 alt={shot.alt}
                 loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.03]"
+                decoding="async"
+                className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover/shot:scale-[1.03]"
               />
             </div>
             <figcaption className="text-[11px] font-mono text-zinc-400 text-center truncate">
