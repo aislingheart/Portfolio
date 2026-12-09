@@ -200,16 +200,16 @@ export default function KomorebiArchitecture() {
   const current = PIPELINES[active];
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-12 min-w-0">
       {/* Interactive Architecture Switcher */}
-      <div className="rounded-[28px] p-6 md:p-8 kom-surface border kom-border space-y-7">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono kom-text-primary">
-              <Layers size={14} />
+      <div className="rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 md:p-8 kom-surface border kom-border space-y-6 sm:space-y-7 min-w-0">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+          <div className="space-y-1 min-w-0">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono kom-text-primary">
+              <Layers size={14} className="shrink-0" />
               <span>UNDER THE HOOD · REAL KOTLIN &amp; COMPOSE ARCHITECTURE</span>
             </div>
-            <h3 className="text-xl md:text-2xl font-bold kom-text">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold kom-text">
               How Komorebi Works Internally
             </h3>
           </div>
@@ -224,13 +224,13 @@ export default function KomorebiArchitecture() {
                   key={key}
                   type="button"
                   onClick={() => setActive(key)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
                     isSelected
                       ? "kom-pill-active border-transparent shadow-sm"
                       : "kom-card kom-border kom-text-muted hover:kom-text hover:border-[var(--kom-primary)]"
                   }`}
                 >
-                  <Icon size={14} />
+                  <Icon size={13} className="shrink-0" />
                   <span>{p.label}</span>
                 </button>
               );
@@ -245,21 +245,21 @@ export default function KomorebiArchitecture() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24 }}
-            className="space-y-6"
+            className="space-y-5 sm:space-y-6 min-w-0"
           >
             <div className="space-y-2">
-              <h4 className="text-lg font-semibold kom-text">{current.headline}</h4>
-              <p className="text-sm kom-text-muted max-w-3xl leading-relaxed">{current.intro}</p>
+              <h4 className="text-base sm:text-lg font-semibold kom-text leading-snug">{current.headline}</h4>
+              <p className="text-xs sm:text-sm kom-text-muted max-w-3xl leading-relaxed">{current.intro}</p>
             </div>
 
             {/* 4-stage pipeline flow */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
               {current.stages.map((stage, idx) => (
                 <div
                   key={stage.step}
-                  className="rounded-[22px] p-5 kom-card border kom-border flex flex-col justify-between gap-3 relative"
+                  className="rounded-[20px] sm:rounded-[22px] p-4 sm:p-5 kom-card border kom-border flex flex-col justify-between gap-3 relative min-w-0"
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold kom-chip-amber">
                         {stage.step}
@@ -269,9 +269,9 @@ export default function KomorebiArchitecture() {
                       )}
                     </div>
                     <div className="text-sm font-bold kom-text leading-snug">{stage.title}</div>
-                    <p className="text-xs kom-text-muted leading-relaxed">{stage.detail}</p>
+                    <p className="text-xs kom-text-muted leading-relaxed break-words">{stage.detail}</p>
                   </div>
-                  <div className="pt-2.5 border-t kom-border text-[10px] font-mono kom-text-primary break-words">
+                  <div className="pt-2.5 border-t kom-border text-[10px] font-mono kom-text-primary break-words [overflow-wrap:anywhere]">
                     {stage.file}
                   </div>
                 </div>
@@ -279,16 +279,16 @@ export default function KomorebiArchitecture() {
             </div>
 
             {/* Technical spec bar */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
               {current.specs.map((spec) => (
                 <div
                   key={spec.label}
-                  className="rounded-2xl px-4 py-3 kom-surface-high border kom-border"
+                  className="rounded-2xl px-3.5 sm:px-4 py-3 kom-surface-high border kom-border min-w-0"
                 >
                   <div className="text-[10px] font-mono uppercase tracking-wider kom-text-muted">
                     {spec.label}
                   </div>
-                  <div className="text-xs font-semibold kom-text mt-1">{spec.value}</div>
+                  <div className="text-xs font-semibold kom-text mt-1 break-words">{spec.value}</div>
                 </div>
               ))}
             </div>
@@ -297,21 +297,21 @@ export default function KomorebiArchitecture() {
       </div>
 
       {/* Modular Permissions & Privacy Table */}
-      <div className="rounded-[28px] p-6 md:p-8 kom-surface border kom-border space-y-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono kom-text-primary">
-              <Shield size={14} />
+      <div className="rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 md:p-8 kom-surface border kom-border space-y-5 min-w-0">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 min-w-0">
+          <div className="space-y-1 min-w-0">
+            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono kom-text-primary">
+              <Shield size={14} className="shrink-0" />
               <span>PRIVACY &amp; MODULAR PERMISSIONS</span>
             </div>
-            <h3 className="text-xl md:text-2xl font-bold kom-text">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold kom-text">
               Opt-In Only — Zero Telemetry, Zero Mandatory Accounts
             </h3>
-            <p className="text-sm kom-text-muted max-w-2xl">
+            <p className="text-xs sm:text-sm kom-text-muted max-w-2xl leading-relaxed">
               Komorebi only asks for permissions when you enable the specific capability that needs them. Everything runs locally on Android 8.0+ (API 26+).
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium kom-chip-primary self-start">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium kom-chip-primary self-start shrink-0">
             <Lock size={13} />
             <span>MIT Open Source · Auditable</span>
           </div>
@@ -321,32 +321,34 @@ export default function KomorebiArchitecture() {
           {PERMISSIONS.map((perm) => (
             <div
               key={perm.feature}
-              className="rounded-[20px] p-4 kom-card border kom-border space-y-2 flex flex-col justify-between"
+              className="rounded-[20px] p-4 kom-card border kom-border space-y-2 flex flex-col justify-between min-w-0"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono kom-text-amber">{perm.permission}</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full kom-surface-high kom-text-muted">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-xs font-mono kom-text-amber break-words [overflow-wrap:anywhere]">
+                    {perm.permission}
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full kom-surface-high kom-text-muted shrink-0">
                     Optional
                   </span>
                 </div>
                 <div className="text-sm font-semibold kom-text">{perm.feature}</div>
-                <p className="text-xs kom-text-muted leading-relaxed">{perm.purpose}</p>
+                <p className="text-xs kom-text-muted leading-relaxed break-words">{perm.purpose}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Android 13+ restricted settings note */}
-        <div className="rounded-2xl p-4 kom-card-tonal border kom-border flex flex-col sm:flex-row sm:items-center gap-3 text-xs">
+        <div className="rounded-2xl p-3.5 sm:p-4 kom-card-tonal border kom-border flex flex-col sm:flex-row sm:items-center gap-3 text-xs min-w-0">
           <div className="w-9 h-9 rounded-xl kom-chip-amber flex items-center justify-center shrink-0">
             <Smartphone size={16} />
           </div>
-          <div className="kom-text leading-relaxed">
+          <div className="kom-text leading-relaxed break-words min-w-0">
             <strong className="font-semibold">Android 13+ sideload tip:</strong> If Android blocks enabling{" "}
             <span className="kom-text-primary font-medium">Universal Search Gesture</span> (Accessibility) or{" "}
             <span className="kom-text-primary font-medium">Notification Listener</span>, open{" "}
-            <span className="font-mono text-[11px]">Settings → Apps → Komorebi → ⋮ → Allow restricted settings</span>, then toggle it on.
+            <span className="font-mono text-[11px] break-words">Settings → Apps → Komorebi → ⋮ → Allow restricted settings</span>, then toggle it on.
           </div>
         </div>
 

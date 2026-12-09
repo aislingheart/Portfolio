@@ -472,11 +472,11 @@ export default function KomorebiInteractiveDemo() {
   }, [results]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5 sm:space-y-4 min-w-0">
       {/* Mode & Preset Controls above phone */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
         <div
-          className="inline-flex p-1 rounded-full border kom-border kom-surface-high text-xs font-medium"
+          className="inline-flex flex-wrap justify-center p-1 rounded-2xl sm:rounded-full border kom-border kom-surface-high text-[11px] sm:text-xs font-medium max-w-full"
           role="tablist"
           aria-label="Komorebi layout mode"
         >
@@ -496,11 +496,11 @@ export default function KomorebiInteractiveDemo() {
                   setDisplayMode(tab.id);
                   if (tab.id === "now") setQuery("");
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
                   active ? "kom-pill-active shadow-sm" : "kom-text-muted hover:kom-text"
                 }`}
               >
-                <tab.icon size={13} />
+                <tab.icon size={12} className="shrink-0" />
                 <span>{tab.label}</span>
               </button>
             );
@@ -513,9 +513,9 @@ export default function KomorebiInteractiveDemo() {
             triggerRipple(e);
             showToast("AGSL liquid-light wave reveal triggered (560ms)");
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium kom-chip-amber transition-transform active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium kom-chip-amber transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
         >
-          <Sparkles size={13} />
+          <Sparkles size={12} className="shrink-0" />
           <span>Trigger AGSL Wave</span>
         </button>
       </div>
@@ -530,7 +530,7 @@ export default function KomorebiInteractiveDemo() {
           }
         }}
         data-wave-backdrop="true"
-        className="relative mx-auto w-full max-w-[390px] rounded-[2.25rem] p-3 border-2 kom-phone-shell shadow-2xl overflow-hidden select-none"
+        className="relative mx-auto w-full max-w-full sm:max-w-[390px] rounded-[1.75rem] sm:rounded-[2.25rem] p-2 sm:p-3 border-2 kom-phone-shell shadow-2xl overflow-hidden select-none"
       >
         {/* Origin-aware AGSL-inspired liquid light wave overlay */}
         <AnimatePresence>
@@ -659,7 +659,7 @@ export default function KomorebiInteractiveDemo() {
                 {/* 4-column Frequent Apps Grid */}
                 <div className="space-y-1.5">
                   <div className="px-1 text-[11px] font-medium kom-text-muted">Frequent Apps</div>
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                     {[
                       { name: "Spotify", icon: Music },
                       { name: "Files", icon: FolderOpen },
@@ -670,10 +670,10 @@ export default function KomorebiInteractiveDemo() {
                         key={app.name}
                         type="button"
                         onClick={() => showToast(`Launched ${app.name} (context-ranked)`)}
-                        className="rounded-2xl p-2.5 kom-card border kom-border flex flex-col items-center gap-1.5 hover:border-[var(--kom-primary)] transition-colors cursor-pointer"
+                        className="rounded-2xl p-2 sm:p-2.5 kom-card border kom-border flex flex-col items-center gap-1.5 min-w-0 hover:border-[var(--kom-primary)] transition-colors cursor-pointer"
                       >
-                        <div className="w-9 h-9 rounded-xl kom-icon-badge flex items-center justify-center">
-                          <app.icon size={16} />
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl kom-icon-badge flex items-center justify-center shrink-0">
+                          <app.icon size={15} />
                         </div>
                         <span className="text-[10px] kom-text-muted truncate w-full text-center">
                           {app.name}
@@ -686,7 +686,7 @@ export default function KomorebiInteractiveDemo() {
                 {/* 1-Tap Quick Routines */}
                 <div className="space-y-1.5">
                   <div className="px-1 text-[11px] font-medium kom-text-muted">Quick Routines</div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {[
                       { label: "Focus Mode", detail: "DND + 40% bright" },
                       { label: "Morning Brief", detail: "Digest + Steps" },
@@ -695,11 +695,11 @@ export default function KomorebiInteractiveDemo() {
                         key={routine.label}
                         type="button"
                         onClick={() => showToast(`Executed routine: ${routine.label}`)}
-                        className="rounded-2xl px-3 py-2.5 kom-card border kom-border text-left hover:border-[var(--kom-primary)] transition-colors cursor-pointer"
+                        className="rounded-2xl px-3 py-2.5 kom-card border kom-border text-left min-w-0 hover:border-[var(--kom-primary)] transition-colors cursor-pointer"
                       >
                         <div className="text-xs font-semibold kom-text flex items-center gap-1.5">
-                          <Zap size={12} className="kom-text-amber" />
-                          {routine.label}
+                          <Zap size={12} className="kom-text-amber shrink-0" />
+                          <span>{routine.label}</span>
                         </div>
                         <div className="text-[10px] kom-text-muted mt-0.5">{routine.detail}</div>
                       </button>
@@ -787,7 +787,7 @@ export default function KomorebiInteractiveDemo() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
-                className="mx-auto px-3.5 py-1.5 rounded-full text-[11px] font-medium kom-pill-active shadow-lg text-center max-w-[92%] truncate"
+                className="mx-auto px-3 py-1.5 rounded-2xl text-[11px] font-medium kom-pill-active shadow-lg text-center max-w-[94%] leading-snug break-words"
               >
                 {toast}
               </m.div>
@@ -920,7 +920,7 @@ function ResultRow({
 
   return (
     <div
-      className={`px-3.5 py-3 transition-colors ${
+      className={`px-3 sm:px-3.5 py-2.5 sm:py-3 transition-colors ${
         grouped
           ? isTopTarget
             ? "kom-row-highlight"
@@ -928,9 +928,9 @@ function ResultRow({
           : `rounded-[18px] border kom-border ${isTopTarget ? "kom-row-highlight" : "kom-card"}`
       }`}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
         <div
-          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+          className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${
             item.accent === "amber"
               ? "kom-chip-amber"
               : item.accent === "health"
@@ -939,20 +939,20 @@ function ResultRow({
           }`}
         >
           {item.toggleKey === "bluetooth" ? (
-            <Bluetooth size={16} />
+            <Bluetooth size={15} />
           ) : item.sliderKey === "volume" ? (
-            <Volume2 size={16} />
+            <Volume2 size={15} />
           ) : item.id === "calc-tz" ? (
-            <Clock size={16} />
+            <Clock size={15} />
           ) : (
             <ResultIcon kind={item.kind} />
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`truncate ${
+              className={`break-words leading-snug ${
                 item.kind === "calc" ? "text-sm font-bold kom-text" : "text-xs font-semibold kom-text"
               }`}
             >
@@ -964,7 +964,9 @@ function ResultRow({
               </span>
             )}
           </div>
-          <div className="text-[11px] kom-text-muted truncate mt-0.5">{item.subtitle}</div>
+          <div className="text-[11px] kom-text-muted leading-snug line-clamp-2 break-words mt-0.5">
+            {item.subtitle}
+          </div>
         </div>
 
         {/* Right-side interactive controls */}
@@ -1030,7 +1032,7 @@ function ResultRow({
 
       {/* Inline Material 3 Slider */}
       {item.sliderKey && (
-        <div className="mt-2.5 flex items-center gap-2.5 pl-12">
+        <div className="mt-2.5 flex items-center gap-2.5 pl-1 sm:pl-12">
           <input
             type="range"
             min={5}
@@ -1040,7 +1042,7 @@ function ResultRow({
             aria-label={item.title}
             className="w-full accent-[var(--kom-primary)] h-1.5 cursor-pointer"
           />
-          <span className="text-[11px] font-mono kom-text-muted w-8 text-right">
+          <span className="text-[11px] font-mono kom-text-muted w-8 text-right shrink-0">
             {sliders[item.sliderKey]}%
           </span>
         </div>

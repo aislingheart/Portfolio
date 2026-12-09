@@ -81,13 +81,13 @@ export default function KomorebiScreenshots() {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
         {SCREENSHOTS.map((shot, idx) => (
           <m.figure
             key={shot.title}
             whileHover={{ y: -4 }}
             transition={{ duration: 0.25 }}
-            className="rounded-[24px] p-3 kom-card border kom-border flex flex-col gap-3 group"
+            className="rounded-[22px] sm:rounded-[24px] p-3 kom-card border kom-border flex flex-col gap-3 group max-w-[300px] mx-auto w-full sm:max-w-none min-w-0"
           >
             <button
               type="button"
@@ -135,31 +135,31 @@ export default function KomorebiScreenshots() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-[28px] p-5 md:p-6 kom-surface border kom-border grid md:grid-cols-12 gap-6 items-center shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 kom-surface border kom-border grid md:grid-cols-12 gap-5 sm:gap-6 items-center shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setSelectedIdx(null)}
                 aria-label="Close screenshot preview"
-                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full kom-surface-high border kom-border kom-text flex items-center justify-center hover:border-[var(--kom-primary)] cursor-pointer"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 w-9 h-9 rounded-full kom-surface-high border kom-border kom-text flex items-center justify-center hover:border-[var(--kom-primary)] cursor-pointer"
               >
                 <X size={16} />
               </button>
 
-              <div className="md:col-span-6 flex items-center justify-center">
+              <div className="md:col-span-6 flex items-center justify-center pt-2 md:pt-0">
                 <img
                   src={activeShot.src}
                   alt={activeShot.alt}
-                  className="max-h-[75vh] w-auto rounded-[22px] border kom-border shadow-2xl"
+                  className="max-h-[48dvh] md:max-h-[75vh] w-auto rounded-[20px] sm:rounded-[22px] border kom-border shadow-2xl"
                 />
               </div>
 
-              <div className="md:col-span-6 space-y-4 pr-2">
+              <div className="md:col-span-6 space-y-3 sm:space-y-4 md:pr-2 min-w-0">
                 <span className="inline-flex px-3 py-1 rounded-full text-xs font-mono kom-chip-primary">
                   {selectedIdx + 1} / {SCREENSHOTS.length} · {activeShot.tag}
                 </span>
-                <h3 className="text-2xl font-bold kom-text">{activeShot.title}</h3>
-                <p className="text-sm kom-text-muted leading-relaxed">{activeShot.caption}</p>
+                <h3 className="text-xl sm:text-2xl font-bold kom-text break-words">{activeShot.title}</h3>
+                <p className="text-xs sm:text-sm kom-text-muted leading-relaxed">{activeShot.caption}</p>
 
                 <div className="flex items-center gap-2 pt-3">
                   <button

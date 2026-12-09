@@ -239,22 +239,22 @@ export function ExtensionRuntimeDemo() {
   };
 
   return (
-    <div className="rounded-[28px] p-6 md:p-8 kom-surface border kom-border space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-mono kom-text-primary">
-            <Puzzle size={14} />
+    <div className="rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 md:p-8 kom-surface border kom-border space-y-5 sm:space-y-6 min-w-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 min-w-0">
+        <div className="space-y-1 min-w-0">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono kom-text-primary">
+            <Puzzle size={14} className="shrink-0" />
             <span>INTERACTIVE DEMO · QUICKJS + COMPOSE RUNTIME</span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold kom-text">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold kom-text">
             Raycast &amp; Vicinae Store + Compatibility Analyzer
           </h3>
-          <p className="text-sm kom-text-muted max-w-2xl">
-            Browse extensions, see how <code className="font-mono text-xs kom-text-primary">RaycastCompatibilityAnalyzer</code> audits their imports against Komorebi&apos;s QuickJS runtime, then launch one natively in Jetpack Compose.
+          <p className="text-xs sm:text-sm kom-text-muted max-w-2xl leading-relaxed break-words">
+            Browse extensions, see how <code className="font-mono text-[11px] sm:text-xs kom-text-primary break-all sm:break-normal">RaycastCompatibilityAnalyzer</code> audits their imports against Komorebi&apos;s QuickJS runtime, then launch one natively in Jetpack Compose.
           </p>
         </div>
 
-        <div className="inline-flex p-1 rounded-full kom-surface-high border kom-border self-start">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full kom-surface-high border kom-border self-start max-w-full">
           {(
             [
               { id: "raycast", label: "Raycast Store" },
@@ -271,7 +271,7 @@ export function ExtensionRuntimeDemo() {
                 const first = DEMO_EXTENSIONS.find((e) => e.store === tab.id);
                 if (first) setSelectedId(first.id);
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                 store === tab.id ? "kom-pill-active" : "kom-text-muted hover:kom-text"
               }`}
             >
@@ -281,9 +281,9 @@ export function ExtensionRuntimeDemo() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Left: Store List */}
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-5 min-w-0 space-y-3">
           {filtered.map((ext) => {
             const isSelected = activeExt.id === ext.id;
             return (
@@ -294,15 +294,15 @@ export function ExtensionRuntimeDemo() {
                   setSelectedId(ext.id);
                   setRunningExt(null);
                 }}
-                className={`w-full text-left rounded-[20px] p-4 border transition-all cursor-pointer ${
+                className={`w-full text-left rounded-[20px] p-3.5 sm:p-4 border transition-all cursor-pointer min-w-0 ${
                   isSelected
                     ? "kom-card-tonal border-[var(--kom-primary)]"
                     : "kom-card kom-border hover:border-[var(--kom-primary)]/50"
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="text-sm font-semibold kom-text">{ext.name}</div>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold kom-text break-words">{ext.name}</div>
                     <div className="text-xs font-mono kom-text-primary mt-0.5">{ext.author}</div>
                   </div>
                   <CompatBadge level={ext.compat} />
@@ -314,7 +314,7 @@ export function ExtensionRuntimeDemo() {
         </div>
 
         {/* Right: Compatibility Inspector OR Live Running Compose Runtime */}
-        <div className="lg:col-span-7 rounded-[24px] p-5 kom-card border kom-border min-h-[320px] flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-7 min-w-0 rounded-[22px] sm:rounded-[24px] p-4 sm:p-5 kom-card border kom-border min-h-[300px] sm:min-h-[320px] flex flex-col justify-between relative overflow-hidden">
           <AnimatePresence mode="wait">
             {runningExt ? (
               <m.div
@@ -324,7 +324,7 @@ export function ExtensionRuntimeDemo() {
                 exit={{ opacity: 0, y: -8 }}
                 className="space-y-4 flex-1 flex flex-col"
               >
-                <div className="flex items-center justify-between gap-2 pb-3 border-b kom-border">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b kom-border">
                   <button
                     type="button"
                     onClick={() => {
@@ -336,17 +336,17 @@ export function ExtensionRuntimeDemo() {
                     <ArrowLeft size={14} />
                     <span>Back to Analyzer</span>
                   </button>
-                  <span className="text-[11px] font-mono kom-chip-primary px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] sm:text-[11px] font-mono kom-chip-primary px-2.5 py-0.5 rounded-full break-all sm:break-normal">
                     RaycastComposeRenderer.kt · Live NodeTree
                   </span>
                 </div>
 
-                <div className="space-y-3 flex-1">
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm font-bold kom-text">
+                <div className="space-y-3 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-sm font-bold kom-text break-words">
                       {runningExt.sampleComponent.viewTitle}
                     </div>
-                    <span className="text-[10px] font-mono kom-text-muted">QuickJS · 60fps Compose</span>
+                    <span className="text-[10px] font-mono kom-text-muted">QuickJS · Compose</span>
                   </div>
 
                   <input
@@ -370,11 +370,11 @@ export function ExtensionRuntimeDemo() {
                           key={item.title}
                           type="button"
                           onClick={() => triggerHud(item.actionMsg)}
-                          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.04] transition-colors cursor-pointer"
+                          className="w-full px-3 sm:px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2.5 text-left hover:bg-white/[0.04] transition-colors cursor-pointer"
                         >
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold kom-text truncate">{item.title}</div>
-                            <div className="text-[11px] kom-text-muted truncate">{item.subtitle}</div>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-semibold kom-text break-words">{item.title}</div>
+                            <div className="text-[11px] kom-text-muted break-words mt-0.5">{item.subtitle}</div>
                           </div>
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-mono kom-surface-high kom-text-muted shrink-0">
                             {item.accessory}
@@ -485,25 +485,25 @@ export function OnDeviceAssistantDemo() {
   const Icon = current.icon;
 
   return (
-    <div className="rounded-[28px] p-6 md:p-8 kom-surface border kom-border space-y-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-mono kom-text-amber">
-            <ShieldCheck size={14} />
+    <div className="rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 md:p-8 kom-surface border kom-border space-y-5 sm:space-y-6 min-w-0">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 min-w-0">
+        <div className="space-y-1 min-w-0">
+          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono kom-text-amber">
+            <ShieldCheck size={14} className="shrink-0" />
             <span>INTERACTIVE DEMO · 100% LOCAL ASSISTANT &amp; HEALTH CONNECT</span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold kom-text">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold kom-text">
             Deterministic Tools, Routines &amp; Private Health Queries
           </h3>
-          <p className="text-sm kom-text-muted max-w-2xl">
-            Komorebi&apos;s <code className="font-mono text-xs kom-text-primary">AssistantToolRegistry</code> matches 16 native tool families in milliseconds — no cloud LLM required, and Health Connect data stays strictly on your phone.
+          <p className="text-xs sm:text-sm kom-text-muted max-w-2xl leading-relaxed break-words">
+            Komorebi&apos;s <code className="font-mono text-[11px] sm:text-xs kom-text-primary break-all sm:break-normal">AssistantToolRegistry</code> matches 16 native tool families in milliseconds — no cloud LLM required, and Health Connect data stays strictly on your phone.
           </p>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
         {/* Command buttons */}
-        <div className="lg:col-span-5 flex flex-col gap-2">
+        <div className="lg:col-span-5 min-w-0 flex flex-col gap-2">
           {ASSISTANT_DEMOS.map((item) => {
             const active = item.id === current.id;
             const ItemIcon = item.icon;
@@ -512,7 +512,7 @@ export function OnDeviceAssistantDemo() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveId(item.id)}
-                className={`w-full text-left rounded-2xl px-4 py-3 border flex items-center gap-3 transition-all cursor-pointer ${
+                className={`w-full text-left rounded-2xl px-3.5 sm:px-4 py-3 border flex items-center gap-3 transition-all cursor-pointer min-w-0 ${
                   active
                     ? "kom-card-tonal border-[var(--kom-primary)]"
                     : "kom-card kom-border hover:border-[var(--kom-primary)]/50"
@@ -526,8 +526,8 @@ export function OnDeviceAssistantDemo() {
                   <ItemIcon size={15} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-mono kom-text truncate">&quot;{item.prompt}&quot;</div>
-                  <div className="text-[11px] kom-text-muted truncate">{item.tool}</div>
+                  <div className="text-xs font-mono kom-text break-words">&quot;{item.prompt}&quot;</div>
+                  <div className="text-[11px] kom-text-muted break-words mt-0.5">{item.tool}</div>
                 </div>
               </button>
             );
@@ -535,7 +535,7 @@ export function OnDeviceAssistantDemo() {
         </div>
 
         {/* Live execution trace + result card */}
-        <div className="lg:col-span-7 rounded-[24px] p-5 md:p-6 kom-card border kom-border flex flex-col justify-between gap-5">
+        <div className="lg:col-span-7 min-w-0 rounded-[22px] sm:rounded-[24px] p-4 sm:p-5 md:p-6 kom-card border kom-border flex flex-col justify-between gap-5">
           <AnimatePresence mode="wait">
             <m.div
               key={current.id}
@@ -543,33 +543,37 @@ export function OnDeviceAssistantDemo() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22 }}
-              className="space-y-4"
+              className="space-y-4 min-w-0"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2">
-                  <div className="w-10 h-10 rounded-2xl kom-icon-badge flex items-center justify-center">
+              <div className="flex flex-wrap items-start justify-between gap-2.5">
+                <div className="inline-flex items-start gap-2.5 min-w-0">
+                  <div className="w-10 h-10 rounded-2xl kom-icon-badge flex items-center justify-center shrink-0">
                     <Icon size={20} />
                   </div>
-                  <div>
-                    <div className="text-lg font-bold kom-text">{current.headline}</div>
-                    <div className="text-xs font-mono kom-text-muted">{current.engine}</div>
+                  <div className="min-w-0">
+                    <div className="text-base sm:text-lg font-bold kom-text leading-snug break-words">
+                      {current.headline}
+                    </div>
+                    <div className="text-xs font-mono kom-text-muted break-words mt-0.5">
+                      {current.engine}
+                    </div>
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-medium kom-chip-primary">
+                <span className="px-3 py-1 rounded-full text-xs font-medium kom-chip-primary shrink-0">
                   {current.badge}
                 </span>
               </div>
 
-              <div className="rounded-2xl p-4 kom-surface-high border kom-border space-y-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono kom-text-primary">
-                  <Terminal size={12} />
-                  <span>Execution Trace · {current.tool}</span>
+              <div className="rounded-2xl p-3.5 sm:p-4 kom-surface-high border kom-border space-y-2 min-w-0">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono kom-text-primary break-words">
+                  <Terminal size={12} className="shrink-0" />
+                  <span className="break-all sm:break-words">Execution Trace · {current.tool}</span>
                 </div>
                 <ul className="space-y-1.5">
                   {current.details.map((line) => (
-                    <li key={line} className="text-xs kom-text leading-relaxed flex gap-2">
-                      <span className="kom-text-amber font-mono">→</span>
-                      <span>{line}</span>
+                    <li key={line} className="text-xs kom-text leading-relaxed flex gap-2 min-w-0">
+                      <span className="kom-text-amber font-mono shrink-0">→</span>
+                      <span className="break-words [overflow-wrap:anywhere]">{line}</span>
                     </li>
                   ))}
                 </ul>
@@ -609,13 +613,13 @@ cd komorebi
 ./gradlew :app:testDebugUnitTest`;
 
   return (
-    <div className="rounded-[24px] p-5 kom-card border kom-border space-y-3">
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-mono kom-text-muted flex items-center gap-2">
-          <Terminal size={14} className="kom-text-primary" />
-          <span>Build from source (JDK 21 + Android SDK)</span>
+    <div className="rounded-[22px] sm:rounded-[24px] p-4 sm:p-5 kom-card border kom-border space-y-3 min-w-0 max-w-full">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="text-xs font-mono kom-text-muted flex items-center gap-2 min-w-0">
+          <Terminal size={14} className="kom-text-primary shrink-0" />
+          <span className="break-words">Build from source (JDK 21 + Android SDK)</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -639,7 +643,7 @@ cd komorebi
           </a>
         </div>
       </div>
-      <pre className="p-4 rounded-2xl kom-surface-high border kom-border text-xs font-mono kom-text overflow-x-auto leading-relaxed">
+      <pre className="p-3.5 sm:p-4 rounded-2xl kom-surface-high border kom-border text-[11px] sm:text-xs font-mono kom-text overflow-x-auto max-w-full leading-relaxed">
         <code>{cmd}</code>
       </pre>
     </div>
