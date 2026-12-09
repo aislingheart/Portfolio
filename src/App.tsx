@@ -10,6 +10,7 @@ const Hardware = lazy(() => import("./pages/Hardware"));
 const SupportAdmin = lazy(() => import("./pages/SupportAdmin"));
 const Automation = lazy(() => import("./pages/Automation"));
 const Projects = lazy(() => import("./pages/Projects"));
+const Komorebi = lazy(() => import("./pages/Komorebi"));
 const CV = lazy(() => import("./pages/CV"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -17,20 +18,30 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Layout>
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/hardware" element={<Hardware />} />
-            <Route path="/support-admin" element={<SupportAdmin />} />
-            <Route path="/automation" element={<Automation />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/cv" element={<CV />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </Layout>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/komorebi" element={<Komorebi />} />
+          <Route
+            path="*"
+            element={
+              <Layout>
+                <Suspense fallback={null}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/hardware" element={<Hardware />} />
+                    <Route path="/support-admin" element={<SupportAdmin />} />
+                    <Route path="/automation" element={<Automation />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/cv" element={<CV />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
+              </Layout>
+            }
+          />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

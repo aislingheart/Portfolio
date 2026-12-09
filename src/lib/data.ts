@@ -45,20 +45,21 @@ export const projects: Project[] = [
     summary:
       "a fast, extensible Android command palette, universal launcher, and Raycast / Vicinae extension runtime built with Jetpack Compose and Material 3 Expressive.",
     featuredSummary:
-      "open-source Android command palette and universal launcher running Raycast & Vicinae JS/TS extensions natively in Compose, with offline ML Kit photo search, live calculator/converter, and on-device Health Connect assistant.",
+      "open-source Android command palette and universal launcher running Raycast & Vicinae JS/TS extensions natively in Compose, with offline ML Kit neural photo & document search, live calculator/converter, and on-device Health Connect assistant.",
     details: [
-      "universal command palette searching apps, shortcuts, contacts, local files, system settings, custom web engines, and third-party providers — with context-aware ranking and offline ML Kit OCR semantic photo search.",
+      "universal command palette searching apps, shortcuts, contacts, whole-device documents (PDF OCR, DOCX, ODT, PPTX, XLSX, code), system settings, and web engines — with Now Mode, Flat source chips, and ML Kit 400+ class offline neural photo search.",
       "native Raycast Store & Vicinae Store browser with automatic Android compatibility analysis (Full / Partial Support), running @raycast/api and @vicinae/api JS/TS extensions natively in Jetpack Compose with OAuth and deep-link support.",
       "built-in productivity tools: live math, unit, timezone & currency converter (cached rates + offline fallback), clipboard history, quicklinks & dynamic snippets, emoji/kaomoji picker, native internet speed test, nearby bus times, and QR/UUID/password generators.",
-      "on-device assistant and private Health Connect queries (steps, sleep, heart rate, weight, workouts) with deterministic tools for media, alarms, notification digests, calendar, tasks, routines, and screen context.",
-      "Pixel-inspired Material 3 Expressive UI (Pitch-Black AMOLED, AGSL gesture ripple reveal, default assistant & universal search gesture triggers), optional Shizuku/root privileged commands, JSON config backup, and built-in GitHub Releases updater (Android 8.0+, MIT).",
+      "direct media playback (`play <song> on <app>`), on-device assistant, and private Health Connect queries (steps, sleep, heart rate, weight, workouts) with deterministic tools for alarms, notification digests, calendar, tasks, routines, and screen context.",
+      "Pixel-inspired Material 3 Expressive UI (dynamic color, AGSL gesture wave reveal, default assistant & universal search gesture triggers), optional Shizuku/root privileged commands, JSON config backup, and built-in GitHub Releases updater (Android 8.0+, MIT).",
     ],
-    tech: ["Kotlin", "Android", "Jetpack Compose", "Material 3", "QuickJS", "ML Kit OCR", "Health Connect", "Shizuku"],
+    tech: ["Kotlin", "Android", "Jetpack Compose", "Material 3", "QuickJS", "ML Kit Vision", "Health Connect", "Shizuku"],
     category: "code",
     status: "active",
     featured: true,
     visual: "komorebi",
     githubUrl: "https://github.com/aislingheart/komorebi",
+    caseStudyPath: "/komorebi",
   },
   {
     title: "nginx subpath routing",

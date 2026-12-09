@@ -174,7 +174,11 @@ export default function Projects() {
                             to={project.caseStudyPath}
                             className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-accent transition-colors"
                           >
-                            <span>deep dive</span>
+                            <span>
+                              {project.caseStudyPath === "/komorebi"
+                                ? "landing page & demos"
+                                : "deep dive"}
+                            </span>
                             <ArrowRight size={13} />
                           </Link>
                         )}

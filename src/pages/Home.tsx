@@ -121,7 +121,7 @@ export default function Home() {
 
             <p className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed">
               i diagnose faulty hardware down to the kernel panic log, self-host containerized Linux infrastructure behind nginx and VPN isolation, and ship open-source Android tools like{" "}
-              <Link to="/projects" className="text-zinc-200 underline decoration-accent/50 underline-offset-4 hover:text-white hover:decoration-accent transition-colors">
+              <Link to="/komorebi" className="text-zinc-200 underline decoration-accent/50 underline-offset-4 hover:text-white hover:decoration-accent transition-colors">
                 Komorebi
               </Link>{" "}
               and{" "}
@@ -287,7 +287,13 @@ export default function Home() {
                     to={project.caseStudyPath ?? "/projects"}
                     className="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-100 transition-colors ml-auto"
                   >
-                    <span>{project.caseStudyPath ? "architecture" : "details"}</span>
+                    <span>
+                      {project.caseStudyPath === "/komorebi"
+                        ? "demos & download"
+                        : project.caseStudyPath
+                        ? "architecture"
+                        : "details"}
+                    </span>
                     <ArrowRight size={12} />
                   </Link>
                 </div>

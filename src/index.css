@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-komorebi: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Accent palette.
@@ -315,5 +316,256 @@ body.xray-mode::before {
 
   .cv-sheet a {
     text-decoration: none !important;
+  }
+}
+
+/* ── Komorebi Standalone Landing Page Design Language ──────────────────
+ * Inspired by Komorebi's Color.kt ("sunlight through leaves"), official
+ * GitHub banner (deep emerald forest, diagonal golden sunbeams, translucent
+ * frosted forest cards with warm amber rim glow, and botanical leaf accents),
+ * plus Material 3 Expressive dynamic theme switching.
+ */
+.komorebi-theme {
+  font-family: var(--font-komorebi);
+  --kom-bg: #0e2119;
+  --kom-bg-deep: #0a1812;
+  --kom-bg-elev: #153024;
+  --kom-surface: rgba(21, 46, 35, 0.72);
+  --kom-surface-solid: #142c21;
+  --kom-surface-high: rgba(28, 59, 45, 0.78);
+  --kom-card: rgba(18, 39, 30, 0.68);
+  --kom-card-tonal: rgba(31, 68, 50, 0.78);
+  --kom-border: rgba(182, 217, 193, 0.16);
+  --kom-border-strong: rgba(182, 217, 193, 0.28);
+  --kom-divide: rgba(182, 217, 193, 0.1);
+  --kom-text: #f3f7f4;
+  --kom-text-muted: #b3c7ba;
+  --kom-primary: #a2d3ae;
+  --kom-primary-soft: rgba(162, 211, 174, 0.16);
+  --kom-on-primary: #0c2617;
+  --kom-amber: #f6c453;
+  --kom-amber-soft: rgba(246, 196, 83, 0.16);
+  --kom-wave-a: rgba(246, 196, 83, 0.22);
+  --kom-wave-b: rgba(46, 125, 91, 0.34);
+  --kom-sun-glow: rgba(246, 196, 83, 0.22);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(246, 196, 83, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 60% at 85% 25%, rgba(46, 125, 91, 0.22), transparent 70%),
+    linear-gradient(180deg, #132c21 0%, #0e2119 42%, #0b1a13 100%);
+  color: var(--kom-text);
+}
+
+.komorebi-theme[data-kom-theme="pixel"] {
+  --kom-bg: #111318;
+  --kom-bg-deep: #0c0e13;
+  --kom-bg-elev: #1b1e26;
+  --kom-surface: rgba(26, 29, 38, 0.78);
+  --kom-surface-solid: #1a1d26;
+  --kom-surface-high: rgba(37, 42, 54, 0.85);
+  --kom-card: rgba(24, 27, 36, 0.78);
+  --kom-card-tonal: rgba(40, 53, 86, 0.62);
+  --kom-border: rgba(174, 198, 255, 0.16);
+  --kom-border-strong: rgba(174, 198, 255, 0.28);
+  --kom-divide: rgba(174, 198, 255, 0.1);
+  --kom-text: #eef1f8;
+  --kom-text-muted: #adb5cc;
+  --kom-primary: #aec6ff;
+  --kom-primary-soft: rgba(174, 198, 255, 0.16);
+  --kom-on-primary: #10244a;
+  --kom-amber: #e7c284;
+  --kom-amber-soft: rgba(231, 194, 132, 0.16);
+  --kom-wave-a: rgba(174, 198, 255, 0.24);
+  --kom-wave-b: rgba(102, 132, 214, 0.22);
+  --kom-sun-glow: rgba(174, 198, 255, 0.18);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(174, 198, 255, 0.12), transparent 65%),
+    linear-gradient(180deg, #141720 0%, #111318 50%, #0d0f14 100%);
+}
+
+.komorebi-theme[data-kom-theme="daylight"] {
+  --kom-bg: #f6f7f3;
+  --kom-bg-deep: #ecefe8;
+  --kom-bg-elev: #e4e9df;
+  --kom-surface: rgba(236, 239, 232, 0.86);
+  --kom-surface-solid: #ecefe8;
+  --kom-surface-high: rgba(224, 230, 219, 0.92);
+  --kom-card: rgba(255, 255, 255, 0.8);
+  --kom-card-tonal: rgba(206, 230, 212, 0.72);
+  --kom-border: rgba(62, 107, 76, 0.18);
+  --kom-border-strong: rgba(62, 107, 76, 0.3);
+  --kom-divide: rgba(62, 107, 76, 0.12);
+  --kom-text: #142219;
+  --kom-text-muted: #4b5e50;
+  --kom-primary: #2e6b46;
+  --kom-primary-soft: rgba(46, 107, 70, 0.13);
+  --kom-on-primary: #f6f7f3;
+  --kom-amber: #8c6226;
+  --kom-amber-soft: rgba(140, 98, 38, 0.13);
+  --kom-wave-a: rgba(231, 180, 74, 0.24);
+  --kom-wave-b: rgba(62, 107, 76, 0.18);
+  --kom-sun-glow: rgba(231, 180, 74, 0.2);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(246, 196, 83, 0.22), transparent 65%),
+    linear-gradient(180deg, #f8f9f5 0%, #f3f5ef 60%, #ecefe7 100%);
+}
+
+.komorebi-theme h1,
+.komorebi-theme h2,
+.komorebi-theme h3,
+.komorebi-theme h4 {
+  color: var(--kom-text);
+  font-family: var(--font-komorebi);
+}
+
+.komorebi-theme :focus-visible {
+  outline-color: var(--kom-amber);
+}
+
+.komorebi-theme ::selection {
+  background: rgba(246, 196, 83, 0.3);
+  color: var(--kom-text);
+}
+
+.kom-text {
+  color: var(--kom-text);
+}
+
+.kom-text-muted {
+  color: var(--kom-text-muted);
+}
+
+.kom-text-primary {
+  color: var(--kom-primary);
+}
+
+.kom-text-amber {
+  color: var(--kom-amber);
+}
+
+.kom-border {
+  border-color: var(--kom-border);
+}
+
+.kom-divide > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--kom-divide);
+}
+
+.kom-surface {
+  background-color: var(--kom-surface);
+  backdrop-filter: blur(22px);
+}
+
+.kom-surface-high {
+  background-color: var(--kom-surface-high);
+}
+
+.kom-card {
+  background-color: var(--kom-card);
+  backdrop-filter: blur(18px);
+}
+
+.kom-card-tonal {
+  background-color: var(--kom-card-tonal);
+  backdrop-filter: blur(18px);
+}
+
+/* Signature Komorebi banner frosted glass card with golden sunlight edge glow */
+.kom-glass-sunlit {
+  background-color: var(--kom-card);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--kom-border-strong);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    0 0 36px -8px var(--kom-sun-glow),
+    inset 0 1px 0 0 rgba(251, 214, 114, 0.24),
+    inset 0 -1px 0 0 rgba(246, 196, 83, 0.12);
+}
+
+.kom-phone-shell {
+  background: linear-gradient(165deg, var(--kom-bg-elev) 0%, var(--kom-bg-deep) 100%);
+  border-color: var(--kom-border-strong);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.45),
+    0 0 42px -10px var(--kom-sun-glow),
+    inset 0 1px 0 0 rgba(251, 214, 114, 0.2);
+}
+
+.kom-search-pill {
+  background-color: var(--kom-surface-high);
+  backdrop-filter: blur(18px);
+}
+
+.kom-row-highlight {
+  background-color: var(--kom-primary-soft);
+}
+
+.kom-pill-active {
+  background-color: var(--kom-primary);
+  color: var(--kom-on-primary);
+}
+
+.kom-chip-primary {
+  background-color: var(--kom-primary-soft);
+  color: var(--kom-primary);
+  border: 1px solid var(--kom-border);
+}
+
+.kom-chip-amber {
+  background-color: var(--kom-amber-soft);
+  color: var(--kom-amber);
+  border: 1px solid rgba(246, 196, 83, 0.28);
+}
+
+.kom-icon-badge {
+  background-color: var(--kom-surface-high);
+  color: var(--kom-primary);
+  border: 1px solid var(--kom-border);
+}
+
+.kom-btn-sun {
+  background: linear-gradient(135deg, #fbd672 0%, #f2b93b 100%);
+  color: #102418;
+  box-shadow: 0 10px 28px -8px rgba(246, 196, 83, 0.48);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.kom-btn-sun:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 16px 34px -8px rgba(246, 196, 83, 0.58);
+}
+
+.kom-btn-sun:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.kom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kom-scroll::-webkit-scrollbar-thumb {
+  background: var(--kom-border-strong);
+  border-radius: 999px;
+}
+
+/* Diagonal sunbeams matching Komorebi GitHub banner */
+.kom-sunbeams {
+  background:
+    linear-gradient(
+      142deg,
+      transparent 16%,
+      rgba(251, 214, 114, 0.13) 26%,
+      transparent 35%,
+      rgba(246, 196, 83, 0.1) 43%,
+      transparent 52%,
+      rgba(251, 214, 114, 0.08) 60%,
+      transparent 70%
+    );
+  filter: blur(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kom-btn-sun:hover {
+    transform: none;
   }
 }
