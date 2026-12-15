@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { m, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import {
   Briefcase, GraduationCap, Heart, Wrench, Sparkles, Quote,
-  ChevronLeft, ChevronRight, ArrowUpRight, FileText, CheckCircle2,
+  ArrowUpRight, FileText, CheckCircle2,
 } from "lucide-react";
 import { usePrefersReducedMotion } from "../lib/usePrefersReducedMotion";
 import pfp from "../assets/pfp.webp";
@@ -11,7 +11,7 @@ import { fadeInUp } from "../lib/theme";
 import {
   socialLinks, quickFacts, coreSkills, technicalCapabilities, jobs, education,
 } from "../lib/data";
-import type { CapabilityTier } from "../lib/data";
+import type { CapabilityTier, SocialLink } from "../lib/data";
 
 const tierBadge: Record<CapabilityTier, string> = {
   daily: "bg-accent/15 text-accent-soft border-accent/25",
@@ -19,32 +19,66 @@ const tierBadge: Record<CapabilityTier, string> = {
   "hands-on": "bg-white/[0.05] text-zinc-400 border-white/[0.1]",
 };
 
+function getSocialName(link: SocialLink): string {
+  if (link.url.startsWith("mailto:")) return "Email";
+  if (link.url.includes("linkedin.com")) return "LinkedIn";
+  if (link.url.includes("github.com")) return "GitHub";
+  if (link.url.includes("bsky.app")) return "Bluesky";
+  if (link.url.includes("twitter.com")) return "Twitter";
+  if (link.label === "@imageworm") return "Photography Instagram";
+  if (link.url.includes("instagram.com")) return "Instagram";
+  return link.label;
+}
+
 export default function About() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [socialIndex, setSocialIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
+  const [activeLink, setActiveLink] = useState<SocialLink>(socialLinks[0]);
 
-  const nextSocial = useCallback(() => {
-    setDirection(1);
-    setSocialIndex((prev) => (prev + 1) % socialLinks.length);
-  }, []);
-
-  const prevSocial = useCallback(() => {
-    setDirection(-1);
-    setSocialIndex((prev) => (prev - 1 + socialLinks.length) % socialLinks.length);
-  }, []);
-
-  useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
-    let timer = window.setInterval(() => {
-      if (!document.hidden) nextSocial();
-    }, 3500);
-    return () => window.clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, nextSocial]);
-
-  const currentSocial = socialLinks[socialIndex];
-  const SocialIcon = currentSocial.icon;
+  const renderLabel = () => {
+    const label = activeLink.label;
+    if (label.includes("@") && !label.startsWith("@")) {
+      const [prefix, suffix] = label.split("@");
+      return (
+        <>
+          <span className="text-zinc-500">{prefix}@</span>
+          <span className="text-accent">{suffix}</span>
+        </>
+      );
+    }
+    if (label.startsWith("@")) {
+      return (
+        <>
+          <span className="text-zinc-500">@</span>
+          <span className="text-accent">{label.slice(1)}</span>
+        </>
+      );
+    }
+    if (activeLink.url.includes("linkedin.com")) {
+      return (
+        <>
+          <span className="text-zinc-500">linkedin.com/in/</span>
+          <span className="text-accent">{label}</span>
+        </>
+      );
+    }
+    if (activeLink.url.includes("github.com")) {
+      return (
+        <>
+          <span className="text-zinc-500">github.com/</span>
+          <span className="text-accent">{label}</span>
+        </>
+      );
+    }
+    if (label.includes(".")) {
+      return (
+        <>
+          <span className="text-zinc-500">bsky.app/</span>
+          <span className="text-accent">{label}</span>
+        </>
+      );
+    }
+    return <span className="text-accent">{label}</span>;
+  };
 
   return (
     <div className="space-y-16">
@@ -83,7 +117,7 @@ export default function About() {
               </p>
             </div>
             <p className="text-zinc-400 leading-relaxed max-w-2xl text-sm md:text-base">
-              i work across the full practical stack — from reading iOS kernel panic logs and micro-soldering flex cables, to running a containerized CachyOS/nginx/Gluetun homelab, to shipping open-source Kotlin Android tools. whether it's a walk-in customer with a dead phone or a stubborn reverse-proxy routing bug, i care about tracing the real root cause and leaving things cleaner than i found them.
+              i work across the full practical stack, from reading iOS kernel panic logs and micro-soldering flex cables to running a containerized CachyOS/nginx/Gluetun homelab and shipping open-source Kotlin Android tools. whether it's a walk-in customer with a dead phone or a stubborn reverse-proxy routing bug, i care about tracing the real root cause and leaving things cleaner than i found them.
             </p>
             <div className="pt-1 flex flex-wrap justify-center md:justify-start gap-3">
               <Link
@@ -105,16 +139,98 @@ export default function About() {
         </div>
       </m.section>
 
-      {/* Quick Facts + Connect Bento Row */}
-      <m.section {...fadeInUp} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+      {/* Interactive Social Selector + Quick Facts */}
+      <m.section {...fadeInUp} className="space-y-6">
+        {/* Restored Interactive Social Selector */}
+        <div className="glass-card glass-card-maroon p-6 sm:p-8 md:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-80 bg-[radial-gradient(circle,rgba(192,57,43,0.12)_0%,transparent_70%)] rounded-full pointer-events-none" />
+
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-4 relative z-10">
+            <Heart size={14} className="text-accent" />
+            <span>connect</span>
+          </div>
+
+          <a
+            href={activeLink.url}
+            target={activeLink.url.startsWith("mailto:") ? undefined : "_blank"}
+            rel={activeLink.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            className="group flex flex-col items-center relative z-10 w-full max-w-full"
+          >
+            <p className="text-zinc-500 text-xs sm:text-sm mb-2.5 group-hover:text-zinc-300 transition-colors">
+              tap here to visit &gt;
+            </p>
+            <div className="h-10 sm:h-11 mb-6 relative flex justify-center items-center w-full overflow-hidden">
+              <AnimatePresence mode="popLayout">
+                <m.h2
+                  key={activeLink.url}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 14, filter: "blur(4px)" }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, y: 0, filter: "blur(0px)" }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -14, filter: "blur(4px)" }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.01 }
+                      : { duration: 0.24, ease: "easeInOut" }
+                  }
+                  className="text-base sm:text-2xl md:text-3xl font-semibold absolute max-w-full truncate px-2"
+                >
+                  {renderLabel()}
+                </m.h2>
+              </AnimatePresence>
+            </div>
+          </a>
+
+          <div
+            role="group"
+            aria-label="Social links selector"
+            className="flex items-center rounded-full border border-white/10 bg-black/30 backdrop-blur-md overflow-hidden relative z-10 shadow-xl max-w-full"
+          >
+            {socialLinks.map((link, i) => {
+              const isSelected = activeLink.url === link.url;
+              return (
+                <m.button
+                  key={link.url}
+                  type="button"
+                  onClick={() => setActiveLink(link)}
+                  onMouseEnter={() => setActiveLink(link)}
+                  onFocus={() => setActiveLink(link)}
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                  aria-pressed={isSelected}
+                  aria-label={`Select ${getSocialName(link)} (${link.label})`}
+                  title={`${getSocialName(link)}: ${link.label}`}
+                  className={`w-10 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 ${
+                    isSelected
+                      ? "bg-accent text-white"
+                      : "text-zinc-400 hover:bg-white/10 hover:text-zinc-200"
+                  } ${i !== socialLinks.length - 1 ? "border-r border-white/10" : ""}`}
+                >
+                  <link.icon className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
+                </m.button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Quick Facts */}
-        <div className="md:col-span-7 glass-card p-6 md:p-8 flex flex-col justify-between">
+        <div className="glass-card p-6 md:p-8 flex flex-col justify-between">
           <div>
             <h2 className="text-lg font-semibold mb-5 flex items-center gap-2">
               <Sparkles size={18} className="text-accent" />
               quick facts
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
               {quickFacts.map((fact) => (
                 <div
                   key={fact.label}
@@ -134,85 +250,9 @@ export default function About() {
             </p>
           </div>
         </div>
-
-        {/* Connect Interactive Switcher */}
-        <div
-          className="md:col-span-5 glass-card glass-card-maroon p-6 md:p-8 flex flex-col justify-between"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold flex items-center gap-2">
-              <Heart size={18} className="text-accent" />
-              connect
-            </h2>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={prevSocial}
-                aria-label="Previous link"
-                className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronLeft size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={nextSocial}
-                aria-label="Next link"
-                className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight size={14} />
-              </button>
-            </div>
-          </div>
-
-          <div className="relative h-24 flex items-center justify-center overflow-hidden my-2">
-            <AnimatePresence mode="wait" custom={direction}>
-              <m.a
-                key={currentSocial.label}
-                href={currentSocial.url}
-                target={currentSocial.url.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, x: direction * 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -24 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-accent/30 transition-colors w-full group"
-              >
-                <div className="p-2.5 rounded-xl bg-accent/10 text-accent shrink-0">
-                  <SocialIcon size={20} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-medium text-zinc-200 group-hover:text-white truncate">
-                    {currentSocial.label}
-                  </div>
-                  <div className="text-[11px] text-zinc-500">open link</div>
-                </div>
-                <ArrowUpRight size={16} className="text-zinc-500 group-hover:text-accent shrink-0 transition-colors" />
-              </m.a>
-            </AnimatePresence>
-          </div>
-
-          <div className="flex justify-center gap-1.5 pt-4">
-            {socialLinks.map((s, idx) => (
-              <button
-                key={s.label}
-                type="button"
-                aria-label={`Show ${s.label}`}
-                onClick={() => {
-                  setDirection(idx > socialIndex ? 1 : -1);
-                  setSocialIndex(idx);
-                }}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === socialIndex ? "w-6 bg-accent" : "w-1.5 bg-white/15 hover:bg-white/30"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
       </m.section>
 
-      {/* Proof-Backed Technical Capabilities (Replaces percentage bars) */}
+      {/* Proof-Backed Technical Capabilities */}
       <m.section {...fadeInUp} className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -221,7 +261,7 @@ export default function About() {
               technical capabilities
             </h2>
             <p className="text-sm text-zinc-500 mt-1">
-              grouped by how i actually use them — backed by shipped projects and bench work rather than arbitrary percentages.
+              grouped by how i actually use them, backed by shipped projects and bench work rather than arbitrary percentages.
             </p>
           </div>
           <div className="flex items-center gap-2 text-[11px] font-mono">

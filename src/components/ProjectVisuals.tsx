@@ -213,7 +213,7 @@ export function HomelabDiagram({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="text-sm font-medium text-zinc-200">Homarr v1</div>
           <p className="text-[11px] text-zinc-500 leading-relaxed">
-            Provisioned from versioned JSON over tRPC API; single entry hub for all internal apps.
+            Provisioned from versioned JSON over tRPC API and verified read-only via homarr_verify.py.
           </p>
         </div>
 
@@ -247,9 +247,9 @@ export function HomelabDiagram({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-[11px] font-mono text-zinc-500">
           <span className="inline-flex items-center gap-1.5 text-zinc-400">
             <HardDrive size={13} className="text-accent" />
-            shared storage mount: /mnt/2TB/JellyFin/Media → /data
+            chattr +i guards on /mnt/1TB, /mnt/2TB &amp; /mnt/500GB → /data
           </span>
-          <span>healthcheck gated · FIREWALL_OUTBOUND_SUBNETS=172.16.0.0/12</span>
+          <span>Limine + Btrfs/Snapper (NUMBER_LIMIT=6) · healthcheck gated</span>
         </div>
       )}
     </div>

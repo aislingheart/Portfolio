@@ -310,7 +310,45 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Static zero-blur radial-gradient ambient background */}
           <div className="atmosphere no-print" aria-hidden="true" />
 
-          <main className="flex-grow max-w-5xl mx-auto w-full px-6 pt-16 pb-40 print:p-0 print:max-w-none">
+          {/* Fixed top glass pill navigation */}
+          <header className="no-print fixed top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
+            <m.nav
+              aria-label="Primary navigation"
+              initial={{ y: -16, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="glass-nav px-1.5 md:px-2 py-1.5 md:py-2 flex items-center gap-0.5 md:gap-1.5 pointer-events-auto shadow-2xl shadow-black/50 border-white/10 max-w-full"
+            >
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    aria-label={item.name}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative flex items-center gap-2 px-2.5 sm:px-3 md:px-3.5 py-2 md:py-2.5 rounded-full text-sm font-medium transition-colors duration-200 overflow-hidden ${
+                      isActive
+                        ? "text-zinc-100 shadow-sm"
+                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                    }`}
+                  >
+                    {isActive && (
+                      <m.div
+                        layoutId="nav-pill"
+                        className="absolute inset-0 bg-white/10 rounded-full -z-10"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                    <item.icon size={16} className={isActive ? "text-zinc-100" : "text-zinc-500"} />
+                    <span className="hidden md:inline relative z-10">{item.name}</span>
+                  </Link>
+                );
+              })}
+            </m.nav>
+          </header>
+
+          <main className="flex-grow max-w-5xl mx-auto w-full px-6 pt-24 md:pt-28 pb-16 md:pb-20 print:p-0 print:max-w-none">
             <m.div
               key={location.pathname}
               initial={{ opacity: 0, y: 12 }}
@@ -321,7 +359,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </m.div>
           </main>
 
-          <footer className="no-print py-12 px-6 border-t border-white/5 mt-auto relative z-10 bg-[#0a0a0c]/95 pb-[180px] md:pb-[140px]">
+          <footer className="no-print py-10 px-6 border-t border-white/5 mt-auto relative z-10 bg-[#0a0a0c]/95">
             <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
               <p className="text-zinc-500 text-sm flex items-center gap-1.5">
                 © {new Date().getFullYear()} aisling. built with
@@ -358,43 +396,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </footer>
-
-          {/* Floating pill navigation */}
-          <div className="no-print fixed bottom-8 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
-            <m.nav
-              initial={{ y: 36, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-nav px-1.5 md:px-2 py-2 flex items-center gap-0.5 md:gap-1.5 pointer-events-auto shadow-2xl shadow-black/40 border-white/10"
-            >
-              {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    aria-label={item.name}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`relative flex items-center gap-2 px-3 md:px-3.5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 overflow-hidden ${
-                      isActive
-                        ? "text-zinc-100 shadow-sm"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
-                    }`}
-                  >
-                    {isActive && (
-                      <m.div
-                        layoutId="nav-pill"
-                        className="absolute inset-0 bg-white/10 rounded-full -z-10"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                    <item.icon size={16} className={isActive ? "text-zinc-100" : "text-zinc-500"} />
-                    <span className="hidden md:inline relative z-10">{item.name}</span>
-                  </Link>
-                );
-              })}
-            </m.nav>
-          </div>
 
           {/* Milo Modal Egg */}
           <AnimatePresence>

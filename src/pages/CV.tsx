@@ -1,9 +1,10 @@
-import { Printer, Mail, Github, Linkedin, MapPin, Globe, ArrowLeft } from "lucide-react";
+import { Download, Printer, Mail, Github, Linkedin, MapPin, Globe, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { jobs, education, projects, technicalCapabilities, coreSkills } from "../lib/data";
 
 export default function CV() {
   const featuredProjects = projects.filter((p) => p.githubUrl);
+  const cvPdfUrl = `${import.meta.env.BASE_URL}Aisling-Creed-CV.pdf`;
 
   return (
     <div className="space-y-6">
@@ -17,14 +18,25 @@ export default function CV() {
           <span>back to portfolio</span>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="magnetic-btn px-5 py-2.5 bg-white text-zinc-950 rounded-full font-medium text-sm inline-flex items-center gap-2 hover:bg-zinc-200 cursor-pointer"
-        >
-          <Printer size={15} />
-          <span>print / save as PDF</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={cvPdfUrl}
+            download="Aisling-Creed-CV.pdf"
+            className="magnetic-btn px-5 py-2.5 bg-white text-zinc-950 rounded-full font-medium text-sm inline-flex items-center gap-2 hover:bg-zinc-200"
+          >
+            <Download size={15} />
+            <span>download PDF</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="magnetic-btn px-4 py-2.5 bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.1] rounded-full font-medium text-sm inline-flex items-center gap-2 cursor-pointer"
+          >
+            <Printer size={15} className="text-zinc-400" />
+            <span>print / save as PDF</span>
+          </button>
+        </div>
       </div>
 
       {/* Printable CV Document */}

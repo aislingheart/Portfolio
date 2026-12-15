@@ -3,30 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aisling Creed | IT Support, Linux Sysadmin &amp; Android Tooling</title>
-    <meta name="description" content="Aisling Creed: IT support, Linux & Docker systems administration, hardware diagnostics (kernel panic logs & micro-soldering), and open-source Android tools like Komorebi and MyHRT." />
+    <title>Aisling Creed | IT Support, Linux Sysadmin &amp; Android Developer</title>
+    <meta name="description" content="Aisling Creed: IT support, Linux &amp; Docker systems administration, hardware diagnostics (kernel panic logs &amp; micro-soldering), and open-source Android tools like Komorebi and MyHRT." />
     <meta name="author" content="Aisling Creed" />
     <meta name="theme-color" content="#0a0a0c" />
     <link rel="canonical" href="https://aislingheart.github.io/Portfolio/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%og-image.png" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Aisling Creed" />
-    <meta property="og:title" content="Aisling Creed | IT Support, Linux Sysadmin &amp; Android Tooling" />
-    <meta property="og:description" content="IT support, Linux & Docker infrastructure, hardware diagnostics, and open-source Android builds including Komorebi and MyHRT." />
+    <meta property="og:title" content="Aisling Creed | IT Support, Linux Sysadmin &amp; Android Developer" />
+    <meta property="og:description" content="IT support, Linux &amp; Docker infrastructure, hardware diagnostics, and open-source Android builds including Komorebi and MyHRT." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aislingheart.github.io/Portfolio/" />
     <meta property="og:image" content="https://aislingheart.github.io/Portfolio/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aisling Creed — IT support, Linux sysadmin, hardware diagnostics, and Android tooling." />
+    <meta property="og:image:alt" content="Aisling Creed: IT support, Linux sysadmin, hardware diagnostics, and Android developer." />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aisling Creed | IT Support, Linux Sysadmin &amp; Android Tooling" />
-    <meta name="twitter:description" content="IT support, Linux & Docker infrastructure, hardware diagnostics, and open-source Android builds." />
+    <meta name="twitter:title" content="Aisling Creed | IT Support, Linux Sysadmin &amp; Android Developer" />
+    <meta name="twitter:description" content="IT support, Linux &amp; Docker infrastructure, hardware diagnostics, and open-source Android builds." />
     <meta name="twitter:image" content="https://aislingheart.github.io/Portfolio/og-image.png" />
+
+    <!-- Seamlessly redirect legacy HashRouter (#/...) URLs to clean BrowserRouter paths -->
+    <script>
+      (function () {
+        var h = window.location.hash;
+        if (h && h.indexOf('#/') === 0) {
+          var base = '%BASE_URL%'.replace(/\/$/, '');
+          var route = h.slice(1);
+          window.history.replaceState(null, '', base + route);
+        }
+      })();
+    </script>
 
     <!-- Preconnect to Google Fonts for Inter, Plus Jakarta Sans (Komorebi M3 Expressive), and JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

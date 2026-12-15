@@ -10,7 +10,7 @@ export default function Automation() {
   return (
     <div className="space-y-12">
       <PageHeader title="workflow automation ⚡">
-        i automate repetitive maintenance and turn messy multi-step tasks into repeatable commands — from JSON-provisioned homelab dashboards and unattended server updates to running Raycast extensions inline on Android.
+        i automate repetitive maintenance and turn messy multi-step tasks into repeatable commands, from JSON-provisioned Homarr dashboards and rollback-safe CachyOS ops to running Raycast extensions inline on Android.
       </PageHeader>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -51,13 +51,13 @@ export default function Automation() {
               <m.div className="flex items-center gap-3 group" whileHover={{ x: 4 }}>
                 <div className="w-2 h-2 rounded-full bg-accent group-hover:scale-150 transition-transform" />
                 <span className="group-hover:text-zinc-200 transition-colors">
-                  reproducible infrastructure: Docker Compose stacks, JSON-provisioned dashboards, and logged update pipelines.
+                  reproducible infrastructure: Docker Compose stacks, Btrfs/Snapper snapshots (NUMBER_LIMIT=6), chattr +i mount guards, and JSON-provisioned dashboards.
                 </span>
               </m.div>
               <m.div className="flex items-center gap-3 group" whileHover={{ x: 4 }}>
                 <div className="w-2 h-2 rounded-full bg-accent group-hover:scale-150 transition-transform" />
                 <span className="group-hover:text-zinc-200 transition-colors">
-                  pre-flight validation: running nginx -t, strict TypeScript checks, and Gradle tests before deploying or tagging releases.
+                  pre-flight validation: running read-only homarr_verify.py checks, nginx -t, strict TypeScript checks, and Gradle tests before deploying or tagging releases.
                 </span>
               </m.div>
               <m.div className="flex items-center gap-3 group" whileHover={{ x: 4 }}>

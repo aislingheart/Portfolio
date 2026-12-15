@@ -118,14 +118,14 @@ export const projects: Project[] = [
       "self-hosted CachyOS server running 10+ containerized services behind one nginx subpath proxy, Gluetun VPN killswitch isolation, and RTX 5050 GPU acceleration.",
     details: [
       "full *arr automation stack (Sonarr, Radarr, Lidarr, Prowlarr, Bazarr) driving qBittorrent on a 2TB library mount, all sharing Gluetun's VPN network namespace with an always-on firewall killswitch.",
-      "nginx reverse proxy with subpath routing, so ten services live under one host without port juggling.",
+      "nginx reverse proxy with subpath routing, so 10+ services live under one host without port juggling.",
       "used surgical nginx sub_filter rules to fix Open WebUI's hardcoded asset paths and SvelteKit base-path routing under /ai/.",
       "ollama serving gemma2 locally alongside RTX 5050 hardware transcoding in Jellyfin and NVENC HEVC compression in Unmanic.",
-      "everything in docker compose with healthcheck gating, so the media and AI stacks come up cleanly from one command each.",
-      "migrated the whole stack off Windows to CachyOS, repairing the SQLite database paths left behind by the Windows install.",
-      "the Homarr dashboard is provisioned over its tRPC API from a JSON layout, so it's reviewable in a diff and reproducible after a rebuild.",
+      "everything in docker compose with healthcheck gating, backed by CachyOS on Limine EFI with Btrfs/Snapper snapshots (NUMBER_LIMIT=6) and chattr +i mountpoint guards on /mnt/1TB, /mnt/2TB, and /mnt/500GB.",
+      "migrated the whole stack off Windows to CachyOS, repairing the SQLite database paths left behind by the Windows install and pinning KDE Plasma X11 packages via pacman IgnorePkg.",
+      "the Homarr dashboard is provisioned over its tRPC API from a version-controlled JSON layout and audited read-only with homarr_verify.py (HTTP + SQLite checks, zero mutation).",
     ],
-    tech: ["CachyOS", "Docker Compose", "nginx", "Gluetun", "Jellyfin", "Unmanic", "Sonarr", "Radarr", "Prowlarr", "qBittorrent", "Ollama", "Open WebUI", "Homarr", "Python"],
+    tech: ["CachyOS", "Limine EFI", "Btrfs / Snapper", "Docker Compose", "nginx", "Gluetun", "Jellyfin", "Unmanic", "Ollama", "Open WebUI", "Homarr", "Python"],
     category: "infrastructure",
     status: "active",
     featured: true,
@@ -134,16 +134,18 @@ export const projects: Project[] = [
     caseStudyPath: "/support-admin",
   },
   {
-    title: "server update pipeline",
+    title: "CachyOS ops & verification pipeline",
     summary:
-      "scripted updates for home server apps and utilities, so staying current doesn't depend on remembering to check by hand.",
+      "rollback-safe Linux server maintenance and verification tooling covering Btrfs/Snapper snapshots, immutable mount guards, Docker Compose rollouts, and read-only dashboard checks.",
     details: [
-      "drives Winget and UnigetUI non-interactively for repeatable, unattended updates.",
-      "wraps the update runs in scripts that log what changed, making failures traceable.",
+      "keeps rolling CachyOS updates recoverable with Limine EFI, Btrfs/Snapper root snapshots (NUMBER_LIMIT=6), and pacman IgnorePkg rules pinning KDE Plasma X11.",
+      "protects root storage with chattr +i immutable mountpoint write guards on /mnt/1TB, /mnt/2TB, and /mnt/500GB so an unmounted drive can never fill the OS partition.",
+      "pairs Docker Compose healthcheck rollouts with read-only homarr_verify.py checks and a qbt_stall_retry.py recovery sidecar, alongside scripted Winget updates for Windows workstations.",
     ],
-    tech: ["Winget", "UnigetUI", "PowerShell"],
+    tech: ["CachyOS", "Btrfs / Snapper", "Python", "Bash", "Docker Compose", "PowerShell"],
     category: "infrastructure",
-    status: "ongoing",
+    status: "active",
+    caseStudyPath: "/automation",
   },
   {
     title: "raycast environment macros",
@@ -162,7 +164,7 @@ export const projects: Project[] = [
     summary:
       "component-level diagnostics and repair on iOS devices: tracing panic logs to the failed part, then soldering it back to a working state.",
     details: [
-      "diagnose from kernel panic logs rather than guesswork — SMC, thermal sensors, power ICs.",
+      "diagnose from kernel panic logs rather than guesswork: SMC, thermal sensors, and power ICs.",
       "micro-soldering under magnification, including 2-point joints on Face ID and earpiece flex.",
       "bench-tested before and after every repair so devices stay reliable past the handover.",
     ],
@@ -239,12 +241,12 @@ export const technicalCapabilities: CapabilityCategory[] = [
       {
         name: "Linux (CachyOS / Arch / Ubuntu)",
         tier: "daily",
-        proof: "Self-hosted server admin, systemd, SQLite migrations, Docker Compose stacks, live exam Ubuntu SSD rescues.",
+        proof: "Self-hosted CachyOS server with Limine EFI, Btrfs/Snapper snapshots (NUMBER_LIMIT=6), chattr +i mount guards, KDE Plasma X11 IgnorePkg pinning, systemd, SQLite migrations, and <5-minute live exam Ubuntu SSD rescues.",
       },
       {
         name: "Docker & Docker Compose",
         tier: "production",
-        proof: "10+ containerized media, download, and local AI services with healthcheck gating and GPU passthrough.",
+        proof: "10+ containerized media, download, and local AI services with healthcheck gating and RTX 5050 GPU passthrough.",
       },
       {
         name: "nginx Reverse Proxy",
@@ -254,7 +256,7 @@ export const technicalCapabilities: CapabilityCategory[] = [
       {
         name: "Windows & macOS",
         tier: "daily",
-        proof: "Workstation provisioning, Winget/UnigetUI automation, ticketing support, Raycast/AppleScript macros.",
+        proof: "Workstation provisioning, ticketing support, PowerShell/Winget maintenance scripts, and Raycast/AppleScript macros.",
       },
       {
         name: "Android & iOS Internals",
@@ -274,7 +276,7 @@ export const technicalCapabilities: CapabilityCategory[] = [
       {
         name: "Kotlin & Jetpack Compose",
         tier: "production",
-        proof: "Built and shipped Komorebi (command palette + QuickJS runner) and MyHRT (pharmacokinetics simulator) as Android APKs.",
+        proof: "Built and shipped Komorebi (Android 8.0+ command palette + QuickJS runner, 400+ offline ML Kit photo classes, built-in GitHub Releases updater) and MyHRT (pharmacokinetics simulator).",
       },
       {
         name: "TypeScript & React",
@@ -284,7 +286,7 @@ export const technicalCapabilities: CapabilityCategory[] = [
       {
         name: "Bash / Zsh, Python & PowerShell",
         tier: "daily",
-        proof: "Unattended server update pipelines, JSON-driven Homarr dashboard provisioning, string/build validation scripts.",
+        proof: "Read-only Homarr verification (homarr_verify.py), JSON-driven tRPC dashboard provisioning, Docker ops & stalled-download recovery scripts, and build validation.",
       },
       {
         name: "Git, Gradle & GitHub Actions",
@@ -483,7 +485,7 @@ export interface LabService {
 export const labServices: LabService[] = [
   {
     name: "nginx Subpath Proxy",
-    description: "single port-80 entry point routing 10 self-hosted apps by path prefix, with WebSocket upgrade maps and sub_filter rewrites.",
+    description: "single port-80 entry point routing 10+ self-hosted apps by path prefix, with WebSocket upgrade maps and sub_filter rewrites.",
     icon: Globe,
   },
   {
@@ -492,8 +494,8 @@ export const labServices: LabService[] = [
     icon: Lock,
   },
   {
-    name: "Docker Compose Stacks",
-    description: "reproducible media and AI compose files on CachyOS with healthcheck dependencies and clean one-command updates.",
+    name: "CachyOS, Btrfs/Snapper & Mount Guards",
+    description: "Limine EFI + Btrfs/Snapper snapshots (NUMBER_LIMIT=6), KDE Plasma X11 IgnorePkg pinning, chattr +i mountpoint guards on /mnt/1TB, /mnt/2TB, and /mnt/500GB, and healthcheck-gated Docker Compose stacks.",
     icon: Database,
   },
   {
@@ -508,7 +510,7 @@ export const labServices: LabService[] = [
   },
   {
     name: "Homarr (Dashboard-as-Code)",
-    description: "root dashboard provisioned over Homarr's tRPC API from a version-controlled JSON layout so rebuilds are repeatable.",
+    description: "root dashboard provisioned over Homarr's tRPC API from version-controlled JSON and audited read-only with homarr_verify.py (HTTP + SQLite checks, zero mutation).",
     icon: LayoutDashboard,
   },
   {
@@ -535,16 +537,16 @@ export interface OsCapability {
 }
 
 export const operatingSystems: OsCapability[] = [
-  { name: "Linux (CachyOS / Arch / Ubuntu)", tier: "daily", desc: "Docker host admin, nginx reverse proxy, systemd, SQLite migrations, live SSD rescues." },
+  { name: "Linux (CachyOS / Arch / Ubuntu)", tier: "daily", desc: "Limine EFI, Btrfs/Snapper (NUMBER_LIMIT=6), chattr +i mount guards, KDE Plasma X11 IgnorePkg pins, Docker/nginx admin, and <5-minute SSD rescues." },
   { name: "macOS", tier: "daily", desc: "primary dev workstation, CLI tooling, Raycast & AppleScript automation." },
-  { name: "Windows", tier: "daily", desc: "workstation provisioning, ticketing support, PowerShell & Winget automation." },
+  { name: "Windows", tier: "daily", desc: "workstation provisioning, ticketing support, PowerShell & Winget maintenance." },
   { name: "Android & iOS", tier: "daily", desc: "Kotlin/Compose app development, ADB/Shizuku, kernel panic log diagnostics." },
 ];
 
 export const techStack = [
-  "Linux (CachyOS/Ubuntu)", "Docker Compose", "nginx", "Gluetun",
-  "Tailscale", "SSH", "Git", "Kotlin", "TypeScript", "Python",
-  "Bash / Zsh", "PowerShell", "VMware", "WSL", "Wireshark",
+  "Linux (CachyOS/Ubuntu)", "Btrfs / Snapper", "Limine EFI", "Docker Compose",
+  "nginx", "Gluetun", "Tailscale", "SSH", "Git", "Kotlin", "TypeScript",
+  "Python", "Bash / Zsh", "PowerShell", "VMware", "WSL", "Wireshark",
   "3uTools", "RDP / Parsec",
 ];
 
@@ -561,7 +563,7 @@ export const subpathIncidentSteps = [
   },
   {
     label: "root cause:",
-    text: "SvelteKit bakes base: \"\" into the HTML, so the client-side router tried to match /ai/ from root and failed before any request hit nginx — then fixing base exposed an infinite ?redirect= loop on pathname!==\"/auth\".",
+    text: "SvelteKit bakes base: \"\" into the HTML, so the client-side router tried to match /ai/ from root and failed before any request hit nginx; fixing base then exposed an infinite ?redirect= loop on pathname!==\"/auth\".",
   },
   {
     label: "fix & verification:",
@@ -569,7 +571,7 @@ export const subpathIncidentSteps = [
   },
 ];
 
-// ── Automation ────────────────────────────────────────────────────────
+// ── Automation ───────────────────────────────────────────────────────
 export interface AutomationProject {
   title: string;
   description: string;
@@ -581,23 +583,23 @@ export const automations: AutomationProject[] = [
   {
     title: "Komorebi command palette & extension runtime",
     description:
-      "Android universal launcher and command palette running Raycast & Vicinae JS/TS extensions natively in Compose, with live conversions, quicklinks, dynamic snippets, on-device assistant routines, and optional Shizuku/root system actions.",
+      "Android 8.0+ universal launcher and command palette running Raycast & Vicinae JS/TS extensions natively in Compose, with 400+ offline ML Kit photo classes, built-in GitHub Releases auto-updates, and optional Shizuku/root actions.",
     icon: Terminal,
-    tech: ["Kotlin", "Jetpack Compose", "QuickJS", "Shizuku"],
+    tech: ["Kotlin", "Jetpack Compose", "QuickJS", "ML Kit", "Shizuku"],
   },
   {
-    title: "Homarr dashboard-as-code",
+    title: "Homarr dashboard-as-code & homarr_verify.py",
     description:
-      "provisions the homelab dashboard over Homarr's tRPC API from a version-controlled JSON layout, so layout changes are reviewable in git diffs and reproducible after any rebuild.",
+      "provisions the homelab dashboard over Homarr's tRPC API from a version-controlled JSON layout, paired with homarr_verify.py to run read-only HTTP and SQLite integrity checks with zero mutation.",
     icon: Layers,
-    tech: ["Python", "JSON", "tRPC API", "Docker"],
+    tech: ["Python", "SQLite", "JSON", "tRPC API", "Docker"],
   },
   {
-    title: "server update pipeline",
+    title: "CachyOS ops & verification pipeline",
     description:
-      "non-interactive update scripts driving Winget, UnigetUI, and Docker Compose pulls with traceable logs so systems stay patched without manual babysitting.",
+      "rollback-safe Linux server operations combining Limine EFI + Btrfs/Snapper snapshots (NUMBER_LIMIT=6), KDE Plasma X11 pacman IgnorePkg pinning, chattr +i immutable mount guards, healthcheck-gated Docker Compose pulls, and qbt_stall_retry.py recovery.",
     icon: Cpu,
-    tech: ["Docker Compose", "Bash", "Winget", "PowerShell"],
+    tech: ["CachyOS", "Btrfs / Snapper", "Docker Compose", "Bash", "Python"],
   },
   {
     title: "raycast environment macros",

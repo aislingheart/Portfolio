@@ -126,11 +126,11 @@ proxy_set_header Connection $connection_upgrade;`}
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">home lab infrastructure 🏠</h2>
             <p className="text-sm text-zinc-500 mt-1">
-              reproducible CachyOS Docker Compose stack behind a single nginx subpath proxy and VPN namespace killswitch.
+              10+ containerized services on CachyOS (Limine EFI + Btrfs/Snapper) behind one nginx subpath proxy and a 7-container Gluetun VPN killswitch.
             </p>
           </div>
           <span className="text-xs font-mono text-accent-soft bg-accent/10 border border-accent/20 px-3 py-1 rounded-full w-fit">
-            CachyOS · Docker · nginx · Gluetun
+            CachyOS · Btrfs · Docker · nginx · Gluetun
           </span>
         </div>
 
@@ -190,7 +190,7 @@ proxy_set_header Connection $connection_upgrade;`}
           <div className="mt-8 p-4 bg-white/[0.04] rounded-2xl border border-white/5 relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/5 to-accent/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
             <p className="text-sm text-zinc-400 italic leading-relaxed relative z-10">
-              "i work command-line first across Linux, macOS, and Windows — keeping infrastructure in compose files and versioned configs so every fix is repeatable and documented."
+              "i work command-line first across Linux, macOS, and Windows, keeping infrastructure in compose files, snapshots, and versioned configs so every fix is repeatable and documented."
             </p>
           </div>
         </div>

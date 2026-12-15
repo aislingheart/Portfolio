@@ -205,7 +205,7 @@ export default function Projects() {
             on github
           </h2>
           <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
-            all five of my standalone projects are open source. most of my repair and
+            all {publicRepoCount} of my standalone projects are open source. most of my repair and
             sysadmin work is physical or server-side rather than something that lives
             in a repo, so the code side is curated for real shipped work.
           </p>

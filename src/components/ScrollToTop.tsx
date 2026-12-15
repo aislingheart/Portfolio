@@ -1,16 +1,17 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { getRouteMetaByPath } from "../lib/routeMeta";
 
 /**
- * React Router does not reset scroll position between routes, so navigating
- * from halfway down a long page lands you halfway down the next one. This
- * snaps back to the top whenever the path changes.
+ * Resets scroll position and syncs the document title whenever the route changes.
  */
 export default function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const meta = getRouteMetaByPath(pathname);
+    document.title = meta.title;
   }, [pathname]);
 
   return null;

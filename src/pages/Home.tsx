@@ -1,74 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { m } from "motion/react";
 import {
   ArrowRight, Cpu, Server, Zap, Mail, FileText,
-  Github, Linkedin, ExternalLink, FolderGit2,
+  Github, Linkedin, ExternalLink, FolderGit2, Check, Copy,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import pfp from "../assets/pfp.webp";
-import { qualifications, projects } from "../lib/data";
-import { usePrefersReducedMotion } from "../lib/usePrefersReducedMotion";
+import { projects } from "../lib/data";
 
-function TypewriterQualification() {
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    let timeout: number;
-    const schedule = () => {
-      if (document.hidden) return;
-      const currentWord = qualifications[index];
-      const typingSpeed = isDeleting ? 35 : 70;
-
-      if (!isDeleting && subIndex === currentWord.length) {
-        timeout = window.setTimeout(() => setIsDeleting(true), 2200);
-        return;
-      }
-
-      if (isDeleting && subIndex === 0) {
-        timeout = window.setTimeout(() => {
-          setIsDeleting(false);
-          setIndex((prev) => (prev + 1) % qualifications.length);
-        }, 400);
-        return;
-      }
-
-      timeout = window.setTimeout(() => {
-        setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
-      }, typingSpeed);
-    };
-
-    const onVisibility = () => {
-      window.clearTimeout(timeout);
-      if (!document.hidden) schedule();
-    };
-
-    schedule();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      window.clearTimeout(timeout);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [subIndex, isDeleting, index, prefersReducedMotion]);
-
-  if (prefersReducedMotion) {
-    return <span className="text-zinc-200">{qualifications[0]}</span>;
-  }
-
-  return (
-    <span className="inline-flex items-center">
-      <span className="text-zinc-200">{qualifications[index].substring(0, subIndex)}</span>
-      <span
-        aria-hidden="true"
-        className="w-0.5 h-6 md:h-8 ml-1 inline-block rounded-full bg-accent animate-pulse"
-      />
-    </span>
-  );
-}
+const CONTACT_EMAIL = "aislingcreed42@gmail.com";
 
 const navCards = [
   {
@@ -82,20 +22,57 @@ const navCards = [
     to: "/support-admin",
     icon: Server,
     title: "support & admin 🛡️",
-    desc: "CachyOS Docker/nginx homelab, Gluetun VPN isolation, and live incident triage.",
+    desc: "CachyOS Docker/nginx homelab, Gluetun VPN isolation, and <5-minute live incident triage.",
     hoverRotate: 12,
   },
   {
     to: "/automation",
     icon: Zap,
     title: "workflow automation ⚙️",
-    desc: "Komorebi extension runtime, dashboard-as-code, and cross-OS scripting.",
+    desc: "Komorebi extension runtime, verified dashboard-as-code, and CachyOS ops scripting.",
     hoverRotate: 0,
   },
 ];
 
 export default function Home() {
   const featuredProjects = projects.filter((p) => p.featured);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = CONTACT_EMAIL;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+    } catch {
+      // Fallback gracefully even if clipboard permissions are blocked
+    }
+    setCopiedEmail(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+    }, 2200);
+  };
 
   return (
     <div className="space-y-10">
@@ -106,7 +83,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="md:col-span-8 glass-card glass-card-maroon p-8 md:p-11 flex flex-col justify-between relative overflow-hidden group"
+          className="md:col-span-8 glass-card glass-card-maroon p-7 md:p-9 flex flex-col justify-between relative overflow-hidden group"
         >
           {/* Ambient radial gradient (zero GPU blur filter pass) */}
           <div
@@ -114,7 +91,7 @@ export default function Home() {
             style={{ background: "radial-gradient(circle, rgba(192,57,43,0.16) 0%, transparent 70%)" }}
           />
 
-          <div className="space-y-6 relative z-10">
+          <div className="space-y-5 relative z-10">
             <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -125,15 +102,15 @@ export default function Home() {
               <span>open to IT support, sysadmin &amp; junior dev roles · Limerick, IE</span>
             </m.div>
 
-            <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-gradient">
+            <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-semibold tracking-tight leading-[1.08] text-gradient">
               hey, i'm aisling.
-              <span className="block text-xl md:text-3xl font-normal text-zinc-400 mt-3 h-10 md:h-12 flex items-center">
-                <TypewriterQualification />
+              <span className="block text-base sm:text-lg md:text-xl font-normal text-zinc-300 tracking-normal mt-3 leading-snug">
+                IT Support · Linux &amp; Docker Sysadmin · Android Developer
               </span>
             </h1>
 
-            <p className="text-zinc-400 text-base md:text-lg max-w-xl leading-relaxed">
-              i diagnose faulty hardware down to the kernel panic log, self-host containerized Linux infrastructure behind nginx and VPN isolation, and ship open-source Android tools like{" "}
+            <p className="text-zinc-400 text-sm sm:text-base md:text-[1.05rem] max-w-xl leading-relaxed">
+              i diagnose faulty hardware down to the kernel panic log, self-host 10+ containerized Linux services behind nginx and VPN isolation, and ship open-source Android tools like{" "}
               <Link to="/komorebi" className="text-zinc-200 underline decoration-accent/50 underline-offset-4 hover:text-white hover:decoration-accent transition-colors">
                 Komorebi
               </Link>{" "}
@@ -144,33 +121,54 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-8 relative z-10">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 pt-7 relative z-10">
             <Link
               to="/projects"
-              className="magnetic-btn px-5 py-3 bg-white text-zinc-950 rounded-full font-medium text-sm flex items-center gap-2 hover:bg-zinc-200 group/btn"
+              className="magnetic-btn px-4 py-2.5 bg-white text-zinc-950 rounded-full font-medium text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-zinc-200 group/btn whitespace-nowrap shrink-0"
             >
               <FolderGit2 size={15} />
               <span>view projects</span>
-              <ArrowRight size={15} className="group-hover/btn:translate-x-1 transition-transform" />
+              <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
             </Link>
 
             <Link
               to="/cv"
-              className="magnetic-btn px-5 py-3 bg-accent/15 hover:bg-accent/25 text-zinc-100 rounded-full font-medium text-sm border border-accent/30 flex items-center gap-2"
+              className="magnetic-btn px-4 py-2.5 bg-accent/15 hover:bg-accent/25 text-zinc-100 rounded-full font-medium text-xs sm:text-sm border border-accent/30 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <FileText size={15} className="text-accent-soft" />
               <span>cv / resume</span>
             </Link>
 
-            <a
-              href="mailto:aislingcreed42@gmail.com"
-              className="magnetic-btn px-5 py-3 bg-white/[0.04] hover:bg-white/[0.08] text-zinc-200 rounded-full font-medium text-sm border border-white/[0.08] flex items-center gap-2"
-            >
-              <Mail size={15} className="text-zinc-400" />
-              <span>contact</span>
-            </a>
+            <div className="inline-flex items-center rounded-full bg-white/[0.04] border border-white/[0.08] overflow-hidden shrink-0">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                title={`Copy ${CONTACT_EMAIL}`}
+                aria-label={copiedEmail ? `Copied ${CONTACT_EMAIL} to clipboard` : `Copy ${CONTACT_EMAIL} to clipboard`}
+                className={`px-3.5 py-2.5 font-medium text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  copiedEmail
+                    ? "bg-emerald-500/15 text-emerald-300"
+                    : "text-zinc-200 hover:bg-white/[0.08]"
+                }`}
+              >
+                {copiedEmail ? (
+                  <Check size={14} className="text-emerald-400" />
+                ) : (
+                  <Copy size={14} className="text-zinc-400" />
+                )}
+                <span aria-live="polite">{copiedEmail ? "copied!" : "contact"}</span>
+              </button>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                title={`Open email app (${CONTACT_EMAIL})`}
+                aria-label={`Open email app to message ${CONTACT_EMAIL}`}
+                className="px-3 py-2.5 border-l border-white/[0.08] text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors inline-flex items-center justify-center"
+              >
+                <Mail size={14} />
+              </a>
+            </div>
 
-            <div className="flex items-center gap-2 sm:ml-auto">
+            <div className="flex items-center gap-2 sm:ml-auto shrink-0">
               <a
                 href="https://github.com/aislingheart"
                 target="_blank"
@@ -202,7 +200,7 @@ export default function Home() {
           transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="md:col-span-4 glass-card glass-card-maroon p-6 flex flex-col items-center justify-center relative group"
         >
-          <div className="relative w-full aspect-square max-w-[260px] rounded-[1.25rem] overflow-hidden border border-white/[0.08]">
+          <div className="relative w-full aspect-square max-w-[240px] rounded-[1.25rem] overflow-hidden border border-white/[0.08]">
             <img
               src={pfp}
               alt="Aisling Creed"
@@ -221,13 +219,13 @@ export default function Home() {
         </m.div>
       </div>
 
-      {/* Featured Shipped Work — Immediate Proof for Hiring Managers */}
+      {/* Featured Shipped Work */}
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4 px-1">
           <div>
             <h2 className="text-xl md:text-2xl font-semibold tracking-tight">featured work</h2>
             <p className="text-xs md:text-sm text-zinc-500 mt-0.5">
-              real projects shipped in the open — code, infrastructure, and diagnostics.
+              real projects shipped in the open: code, infrastructure, and diagnostics.
             </p>
           </div>
           <Link

@@ -67,9 +67,9 @@ export default function TerminalMode({ onClose }: TerminalModeProps) {
           response = "WARNING: logic board schematic requires root privileges to view.";
         } else if (args[1] === "resume.pdf") {
           response = [
-            "Aisling Creed — Limerick, Ireland",
+            "Aisling Creed | Limerick, Ireland",
             "Roles: IT Support · Linux Sysadmin · Hardware Diagnostics · Android",
-            "Open /#/cv in the browser for the full printable PDF version.",
+            "Open /Portfolio/cv in the browser to download the PDF or print it.",
           ];
         } else if (args[1] === "config.yaml") {
           response = [
