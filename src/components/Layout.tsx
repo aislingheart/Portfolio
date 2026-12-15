@@ -312,13 +312,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Static zero-blur radial-gradient ambient background */}
           <div className="atmosphere no-print" aria-hidden="true" />
 
-          {/* Fixed top glass pill navigation */}
-          <header className="no-print fixed top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
+          {/* Responsive glass pill navigation: bottom thumb bar on mobile, fixed top header on desktop */}
+          <header className="no-print fixed bottom-[max(1rem,env(safe-area-inset-bottom))] md:bottom-auto md:top-5 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
             <m.nav
               aria-label="Primary navigation"
-              initial={{ y: -16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="glass-nav px-1.5 md:px-2 py-1.5 md:py-2 flex items-center gap-0.5 md:gap-1.5 pointer-events-auto shadow-2xl shadow-black/50 border-white/10 max-w-full"
             >
               {navItems.map((item) => {
@@ -350,7 +350,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </m.nav>
           </header>
 
-          <main className="flex-grow max-w-5xl mx-auto w-full px-6 pt-24 md:pt-28 pb-16 md:pb-20 print:p-0 print:max-w-none">
+          <main className="flex-grow max-w-5xl mx-auto w-full px-6 pt-8 sm:pt-10 md:pt-28 pb-12 md:pb-20 print:p-0 print:max-w-none">
             <m.div
               key={normalizedPath}
               initial={{ opacity: 0, y: 12 }}
@@ -361,7 +361,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </m.div>
           </main>
 
-          <footer className="no-print py-10 px-6 border-t border-white/5 mt-auto relative z-10 bg-[#0a0a0c]/95">
+          <footer className="no-print pt-10 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:py-10 px-6 border-t border-white/5 mt-auto relative z-10 bg-[#0a0a0c]/95">
             <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
               <p className="text-zinc-500 text-sm flex items-center gap-1.5">
                 © {new Date().getFullYear()} aisling. built with
