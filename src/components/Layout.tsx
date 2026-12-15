@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState, lazy, Suspense } from "react";
 import { m, LazyMotion, domAnimation, AnimatePresence, MotionConfig } from "motion/react";
+import { normalizeRoutePath } from "../lib/routeMeta";
 import { Link, useLocation } from "react-router-dom";
 import { Cpu, Server, Zap, Home as HomeIcon, Flower2, Heart, FolderGit2, FileText } from "lucide-react";
 import { usePrefersReducedMotion } from "../lib/usePrefersReducedMotion";
@@ -221,6 +222,7 @@ function FloatingSparkles() {
 export default function Layout({ children }: { children: React.ReactNode }) {
   const glowRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const normalizedPath = normalizeRoutePath(location.pathname);
   const [showTerminal, setShowTerminal] = useState(false);
   const [showMilo, setShowMilo] = useState(false);
   const [miloImg, setMiloImg] = useState<string | null>(null);
@@ -320,7 +322,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="glass-nav px-1.5 md:px-2 py-1.5 md:py-2 flex items-center gap-0.5 md:gap-1.5 pointer-events-auto shadow-2xl shadow-black/50 border-white/10 max-w-full"
             >
               {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
+                const isActive = normalizedPath === item.path;
                 return (
                   <Link
                     key={item.path}
@@ -350,7 +352,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           <main className="flex-grow max-w-5xl mx-auto w-full px-6 pt-24 md:pt-28 pb-16 md:pb-20 print:p-0 print:max-w-none">
             <m.div
-              key={location.pathname}
+              key={normalizedPath}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}

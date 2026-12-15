@@ -93,8 +93,12 @@ export const notFoundRouteMeta: RouteMeta = {
   noindex: true,
 };
 
+export function normalizeRoutePath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : "/";
+}
+
 export function getRouteMetaByPath(pathname: string): RouteMeta {
-  const clean = pathname.replace(/^\/+|\/+$/g, "");
+  const clean = normalizeRoutePath(pathname).replace(/^\/+/, "");
   if (!clean) return defaultRouteMeta;
   return staticRoutesMeta.find((route) => route.slug === clean) ?? defaultRouteMeta;
 }
